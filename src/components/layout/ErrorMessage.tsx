@@ -3,5 +3,5 @@ type ErrorMessageProps = {
 };
 
 export default function ErrorMessage({ children }: ErrorMessageProps) {
-  return <p className="text-red-500">{children}</p>;
+  return <p className="text-red-500 font-bold">{children}</p>;
 }

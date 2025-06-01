@@ -8,6 +8,7 @@ type FilledButtonProps = {
   href?: string;
   size: string;
   onClick?: () => void;
+  type?: "button" | "submit";
 };
 
 const MotionButton = motion.button;
@@ -18,6 +19,7 @@ export default function FilledButton({
   href,
   size,
   onClick,
+  type,
 }: FilledButtonProps) {
   const commonProps = {
     whileHover: { scale: 1.05, boxShadow: "0px 4px 14px rgba(0, 0, 0, 0.25)" },
@@ -30,7 +32,7 @@ export default function FilledButton({
       {children}
     </MotionLink>
   ) : (
-    <MotionButton onClick={onClick} {...commonProps}>
+    <MotionButton type={type} onClick={onClick} {...commonProps}>
       {children}
     </MotionButton>
   );

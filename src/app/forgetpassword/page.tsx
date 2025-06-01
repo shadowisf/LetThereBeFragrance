@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { createClient } from '../../utils/supabase/client';
+import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { createClient } from "../../utils/supabase/client";
 
 const supabase = createClient();
 
@@ -10,22 +10,22 @@ const ResetPassword = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const [newPassword, setNewPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [error, setError] = useState('');
-  const [message, setMessage] = useState('');
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
   const [tokenChecked, setTokenChecked] = useState(false);
 
   useEffect(() => {
-    const access_token = searchParams.get('access_token');
-    const refresh_token = searchParams.get('refresh_token');
+    const access_token = searchParams.get("access_token");
+    const refresh_token = searchParams.get("refresh_token");
 
     if (access_token && refresh_token) {
       supabase.auth
         .setSession({ access_token, refresh_token })
         .then(() => setTokenChecked(true))
         .catch((err) => {
-          setError('Failed to validate session.');
+          setError("Failed to validate session.");
           console.error(err);
         });
     } else {
@@ -34,11 +34,11 @@ const ResetPassword = () => {
   }, [searchParams]);
 
   const handleReset = async () => {
-    setError('');
-    setMessage('');
+    setError("");
+    setMessage("");
 
     if (newPassword !== confirmPassword) {
-      setError('Passwords do not match.');
+      setError("Passwords do not match.");
       return;
     }
 
@@ -47,7 +47,7 @@ const ResetPassword = () => {
 
     if (!passwordRegex.test(newPassword)) {
       setError(
-        'Password must be at least 8 characters, include one uppercase letter, one number, and one special character.'
+        "Password must be at least 8 characters, include one uppercase letter, one number, and one special character."
       );
       return;
     }
@@ -57,8 +57,8 @@ const ResetPassword = () => {
     if (error) {
       setError(error.message);
     } else {
-      setMessage('Password updated successfully! Redirecting to sign in...');
-      setTimeout(() => router.push('/signin'), 2500);
+      setMessage("Password updated successfully! Redirecting to sign in...");
+      setTimeout(() => router.push("/signin"), 2500);
     }
   };
 
@@ -92,7 +92,9 @@ const ResetPassword = () => {
         />
 
         {error && <p className="text-red-500 text-sm text-center">{error}</p>}
-        {message && <p className="text-green-600 text-sm text-center">{message}</p>}
+        {message && (
+          <p className="text-green-600 text-sm text-center">{message}</p>
+        )}
 
         <button
           onClick={handleReset}

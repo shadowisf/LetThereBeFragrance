@@ -41,7 +41,7 @@ export default function Header() {
         <Link href="/" className="flex items-center">
           <Image
             src="/logo.png"
-            alt="Ecommerce Logo"
+            alt="Let There Be Fragrance logo"
             width={50}
             height={50}
             priority
@@ -51,6 +51,7 @@ export default function Header() {
 
       {/* right */}
       <div className="flex items-center space-x-6 text-black">
+        {/* search */}
         <div className="relative group flex items-center">
           <form
             action="/search"
@@ -82,6 +83,7 @@ export default function Header() {
           <Heart size={24} />
         </button>
 
+        {/* shopping bag */}
         <button
           onClick={() => {
             closePanels();

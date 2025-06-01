@@ -1,5 +1,6 @@
 import { X } from "lucide-react";
 import ProductCardWishlist from "../cards/ProductCardWishlist";
+import { useWishlist } from "@/src/context/WishlistContext";
 
 type SideBarWishlistProps = {
   isWishListOpen: boolean;
@@ -10,6 +11,8 @@ export default function SideBarWishlist({
   isWishListOpen,
   closePanels,
 }: SideBarWishlistProps) {
+  const { wishlist } = useWishlist();
+
   return (
     <div
       className={`fixed top-0 bottom-0 right-0 w-full md:w-128 bg-white backdrop-blur-md transform overflow-y-auto ${

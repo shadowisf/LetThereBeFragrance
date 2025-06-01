@@ -58,17 +58,17 @@ export async function sortProducts(column: string, ascending: boolean) {
   }
 }
 
-export async function readSelfUser() {
+export async function readSelfSession() {
   const supabase = await createClient();
 
   try {
-    const { data, error } = await supabase.auth.getUser();
+    const { data, error } = await supabase.auth.getSession();
 
     if (error) {
       console.error(error);
     }
 
-    return { data: data.user, error: null };
+    return { data, error: null };
   } catch (error) {
     console.error(error);
     return { data: null, error: (error as Error).message };

@@ -5,9 +5,7 @@ import Footer from "../components/layout/Footer";
 import NavBar from "../components/layout/NavBar";
 import { AuthProvider } from "../context/AuthContext";
 import WishlistProvider from "../context/WishlistContext";
-import { createClient } from "../utils/supabase/server";
-import { readSelfUser, readUserWishList } from "./actions";
-import { readUser } from "../utils/supabase/_readUser";
+import { readSelfSession, readUserWishList } from "./actions";
 
 export const luxuriousRoman = Luxurious_Roman({
   subsets: ["latin"],
@@ -33,10 +31,10 @@ export default async function RootLayout({
 }>) {
   let wishlistIds: number[] = [];
 
-  const { data: user } = await readSelfUser();
+  const { data: session } = await readSelfSession();
 
-  if (user) {
-    const { data } = await readUserWishList(user);
+  if (session?.session) {
+    const { data } = await readUserWishList(session.session.user);
     wishlistIds = data?.map((item) => item.product_id) ?? [];
 
     console.log(data);
@@ -47,7 +45,7 @@ export default async function RootLayout({
       <body
         className={`${quicksand.variable} ${luxuriousRoman.variable} antialiased`}
       >
-        <AuthProvider>
+        <AuthProvider initialSession={session?.session}>
           <WishlistProvider initialWishlist={wishlistIds}>
             <NavBar />
             {children}

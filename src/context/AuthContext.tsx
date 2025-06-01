@@ -17,22 +17,33 @@ const AuthContext = createContext<AuthContextType>({
   signOut: async () => {},
 });
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const supabase = createClient();
+interface AuthProviderProps {
+  children: React.ReactNode;
+  initialSession?: Session | null;
+}
 
-  const [session, setSession] = useState<Session | null>(null);
-  const [loading, setLoading] = useState(true);
+export function AuthProvider({
+  children,
+  initialSession = null,
+}: AuthProviderProps) {
+  const supabase = createClient();
+  const [session, setSession] = useState<Session | null>(initialSession);
+  const [loading, setLoading] = useState(initialSession === null);
 
   useEffect(() => {
-    async function getInitialSession() {
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
-      setSession(session);
+    if (!initialSession) {
+      const getInitialSession = async () => {
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+        setSession(session);
+        setLoading(false);
+      };
+
+      getInitialSession();
+    } else {
       setLoading(false);
     }
-
-    getInitialSession();
 
     const {
       data: { subscription },
@@ -43,7 +54,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => {
       subscription.unsubscribe();
     };
-  }, [supabase]);
+  }, [supabase, initialSession]);
 
   async function signOut() {
     await supabase.auth.signOut();

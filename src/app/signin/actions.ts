@@ -1,6 +1,6 @@
 import { createClient } from "../../utils/supabase/client";
 
-export async function SignIn(formData: FormData) {
+export async function signIn(formData: FormData) {
   const supabase = createClient();
 
   try {
@@ -36,8 +36,8 @@ export async function SignIn(formData: FormData) {
   }
 }
 
-export async function SignOut() {
-  const supabase = await createClient();
+export async function signOut() {
+  const supabase = createClient();
 
   try {
     const { error } = await supabase.auth.signOut();

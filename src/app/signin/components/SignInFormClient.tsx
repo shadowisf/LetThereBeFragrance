@@ -1,7 +1,7 @@
 "use client";
 
 import FilledButton from "@/src/components/ui/FilledButton";
-import { SignIn } from "../actions";
+import { signIn } from "../actions";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import ErrorMessage from "@/src/components/layout/ErrorMessage";
@@ -12,7 +12,7 @@ export default function SignInForm() {
   const [error, setError] = useState("");
 
   async function handleSignIn(formData: FormData) {
-    const { data, error } = await SignIn(formData);
+    const { data, error } = await signIn(formData);
 
     if (data) {
       router.push("/");

@@ -1,12 +1,9 @@
-import { createClient } from "../utils/supabase/client";
+"use server";
 
-type filterProductsProps = {
-  column: string;
-  value: string;
-};
+import { createClient } from "../utils/supabase/server";
 
-export async function filterProducts({ column, value }: filterProductsProps) {
-  const supabase = createClient();
+export async function filterProducts(column: string, value: string) {
+  const supabase = await createClient();
 
   try {
     const { data, error } = await supabase
@@ -16,7 +13,7 @@ export async function filterProducts({ column, value }: filterProductsProps) {
       .limit(4);
 
     if (error) {
-      console.error(error.message);
+      console.error(error);
       throw new Error("There was a problem displaying the products.");
     }
 
@@ -33,12 +30,7 @@ export async function filterProducts({ column, value }: filterProductsProps) {
   }
 }
 
-type sortProductsProps = {
-  column: string;
-  ascending: boolean;
-};
-
-export async function sortProducts({ column, ascending }: sortProductsProps) {
+export async function sortProducts(column: string, ascending: boolean) {
   const supabase = await createClient();
 
   try {
@@ -49,7 +41,7 @@ export async function sortProducts({ column, ascending }: sortProductsProps) {
       .limit(4);
 
     if (error) {
-      console.error(error.message);
+      console.error(error);
       throw new Error("There was a problem displaying the products.");
     }
 
@@ -58,7 +50,7 @@ export async function sortProducts({ column, ascending }: sortProductsProps) {
       error: null,
     };
   } catch (error) {
-    console.error(error as Error);
+    console.error(error);
     return {
       data: null,
       error: (error as Error).message,

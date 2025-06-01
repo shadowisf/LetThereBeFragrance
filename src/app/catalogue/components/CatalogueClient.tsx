@@ -5,17 +5,16 @@ import ProductCardHome from "../../../components/cards/ProductCardHome";
 import { useSearchParams, useRouter } from "next/navigation";
 
 type CatalogueClientProps = {
-  products: any[];
-  productsError: any;
+  data: any[];
 };
 
-export default function CatalogueClient({ products }: CatalogueClientProps) {
+export default function CatalogueClient({ data }: CatalogueClientProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
 
   const [sortBy, setSortBy] = useState("alphabetical: a-z");
   const [filterBy, setFilterBy] = useState("all");
-  const [filtered, setFiltered] = useState(products);
+  const [filtered, setFiltered] = useState(data);
 
   useEffect(() => {
     const sort = searchParams.get("sort") ?? "a-z";
@@ -26,7 +25,7 @@ export default function CatalogueClient({ products }: CatalogueClientProps) {
   }, [searchParams]);
 
   useEffect(() => {
-    let result = [...products];
+    let result = [...data];
 
     if (filterBy !== "all") {
       result = result.filter((p) => {
@@ -63,7 +62,7 @@ export default function CatalogueClient({ products }: CatalogueClientProps) {
     }
 
     setFiltered(result);
-  }, [sortBy, filterBy, products]);
+  }, [sortBy, filterBy, data]);
 
   function handleSortChange(value: string) {
     const params = new URLSearchParams(searchParams.toString());

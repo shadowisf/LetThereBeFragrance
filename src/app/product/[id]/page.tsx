@@ -10,18 +10,15 @@ export default async function ProductPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const { product, productError } = await readSingleProduct(id);
-  const { suggested, suggestedError } = await readSuggestedPerfumes(id);
+  const { data: product, error: productError } = await readSingleProduct(id);
+  const { data: suggested, error: suggestedError } =
+    await readSuggestedPerfumes(id);
 
   return (
     <main className="min-h-125 space-y-48 py-48">
       {productError ? (
         <section className="px-6 md:px-16 lg:px-48 space-y-8">
-          <ErrorMessage>
-            Fragrance not found.
-            <br />
-            Error: {productError.message}
-          </ErrorMessage>
+          <ErrorMessage>{productError}</ErrorMessage>
         </section>
       ) : (
         <>
@@ -35,11 +32,7 @@ export default async function ProductPage({
 
           {suggestedError ? (
             <section className="px-6 md:px-16 lg:px-48 space-y-8">
-              <ErrorMessage>
-                There was an error suggesting other fragrances.
-                <br />
-                Error: {suggestedError.message}
-              </ErrorMessage>
+              <ErrorMessage>{suggestedError}</ErrorMessage>
             </section>
           ) : (
             suggested &&

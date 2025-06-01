@@ -4,22 +4,19 @@ export async function readAllProducts() {
   try {
     const supabase = await createClient();
 
-    const { data: products, error: productsError } = await supabase
-      .from("product")
-      .select("*");
+    const { data, error } = await supabase.from("product").select("*");
 
-    if (productsError) {
-      throw new Error(productsError.message);
+    if (error) {
+      console.error(error);
+      throw new Error("There was a problem displaying the products.");
     }
 
     return {
-      products,
-      productsError,
+      data,
+      error: null,
     };
-  } catch (e) {
-    const errorMessage = (e as Error).message;
-
-    console.error(errorMessage);
-    return { resultError: { message: errorMessage } };
+  } catch (error) {
+    console.error(error);
+    return { data: null, error: (error as Error).message };
   }
 }

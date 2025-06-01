@@ -9,30 +9,15 @@ import ErrorMessage from "../components/layout/ErrorMessage";
 
 export default async function HomePage() {
   const { data: productsForHer, error: productsForHerError } =
-    await filterProducts({
-      column: "gender",
-      value: "Her",
-    });
+    await filterProducts("gender", "Her");
   const { data: productsForHim, error: productsForHimError } =
-    await filterProducts({
-      column: "gender",
-      value: "Him",
-    });
+    await filterProducts("gender", "Him");
   const { data: productsUnisex, error: productsUnisexError } =
-    await filterProducts({
-      column: "gender",
-      value: "Unisex",
-    });
+    await filterProducts("gender", "Unisex");
   const { data: productsNewCollection, error: productsNewCollectionError } =
-    await filterProducts({
-      column: "metadata->>collection",
-      value: "2025",
-    });
+    await filterProducts("metadata->>collection", "2025");
   const { data: productsBestSeller, error: productsBestSellerError } =
-    await sortProducts({
-      column: "sales",
-      ascending: false,
-    });
+    await sortProducts("sales", false);
 
   return (
     <>

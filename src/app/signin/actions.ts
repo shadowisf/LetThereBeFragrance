@@ -19,14 +19,14 @@ export async function SignIn(formData: FormData) {
       password,
     });
     if (error) {
+      if (error.message.toLowerCase().includes("email not confirmed")) {
+        console.error("User email is not verified.");
+        throw new Error("Please verify your email before signing in.");
+      }
+
       console.error(error.message);
       throw new Error("Invalid email or password.");
     }
-
-    /* if (!data.user?.email_confirmed_at) {
-      console.error("Email not verified.");
-      throw new Error("Please verify your email before signing in.");
-    } */
 
     return { data, error: null };
   } catch (error) {
@@ -42,8 +42,14 @@ export async function SignOut() {
   const supabase = await createClient();
 
   try {
-    await supabase.auth.signOut();
-    return { data: null, error: null };
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+      console.error(error.message);
+      throw new Error("There was a problem signing out.");
+    }
+
+    return { data: true, error: null };
   } catch (error) {
     console.error(error);
     return {

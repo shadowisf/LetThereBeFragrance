@@ -27,7 +27,7 @@ export async function filterProducts({ column, value }: filterProductsProps) {
       error: null,
     };
   } catch (error) {
-    console.error(error as Error);
+    console.error(error);
     return {
       data: null,
       error: (error as Error).message,

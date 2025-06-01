@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Luxurious_Roman, Quicksand } from "next/font/google";
 import "./globals.css";
-import Header from "../components/layout/NavBar";
 import Footer from "../components/layout/Footer";
+import NavBar from "../components/layout/NavBar";
 
 export const luxuriousRoman = Luxurious_Roman({
   subsets: ["latin"],
@@ -31,9 +31,7 @@ export default function RootLayout({
       <body
         className={`${quicksand.variable} ${luxuriousRoman.variable} antialiased`}
       >
-        <div className="absolute top-0 left-0 w-full">
-          <Header />
-        </div>
+        <NavBar />
 
         {children}
 

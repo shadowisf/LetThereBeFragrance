@@ -1,12 +1,14 @@
 "use server";
 
+import { createClient } from "@/src/utils/supabase/server";
 import { createClient as createServiceClient } from "@supabase/supabase-js";
 
 export async function SignUp(formData: FormData) {
-  const supabase = createServiceClient(
-    process.env.SUPABASE_URL!,
+  const supabaseService = createServiceClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY!
   );
+  const supabase = await createClient();
 
   try {
     const firstName = formData.get("firstName")?.toString().trim();
@@ -18,6 +20,7 @@ export async function SignUp(formData: FormData) {
     const country = formData.get("country")?.toString().trim();
     const region = formData.get("region")?.toString().trim();
     const address = formData.get("address")?.toString().trim();
+
     if (
       !firstName ||
       !lastName ||
@@ -32,30 +35,37 @@ export async function SignUp(formData: FormData) {
       throw new Error("Missing required fields.");
     }
 
-    const { data, error: authError } = await supabase.auth.admin.createUser({
+    const { data, error: authError } = await supabase.auth.signUp({
       email,
       password,
-      user_metadata: {
-        display_name,
-      },
       phone,
-      /* email_confirm: true, */
+      options: {
+        data: {
+          display_name,
+        },
+        emailRedirectTo: `http://localhost:3000/emailconfirmation`,
+      },
     });
-    if (authError) {
-      console.error(authError.message);
+
+    const user = data?.user;
+    if (authError || !user) {
+      console.error(authError?.message || "No user returned");
       throw new Error("There was an error creating your account.");
     }
 
-    const { error: addressError } = await supabase.from("address").insert({
-      id: data.user.id,
-      country,
-      region,
-      address,
-    });
+    const { error: addressError } = await supabaseService
+      .from("address")
+      .insert({
+        id: user.id,
+        country,
+        region,
+        address,
+      });
+
     if (addressError) {
-      await supabase.auth.admin.deleteUser(data.user.id);
+      await supabaseService.auth.admin.deleteUser(user.id);
       console.error(addressError.message);
-      throw new Error("There was an error creating your account.");
+      throw new Error("There was an error saving your address.");
     }
 
     return {

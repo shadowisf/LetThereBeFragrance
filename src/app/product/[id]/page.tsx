@@ -48,13 +48,7 @@ export default async function ProductPage({
 
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
                     {suggested?.map((product) => (
-                      <ProductCardHome
-                        key={product.id}
-                        image={"/perfume_default.png"}
-                        name={product.name}
-                        price={product.price}
-                        href={`/product/${product.id}`}
-                      />
+                      <ProductCardHome key={product.id} product={product} />
                     ))}
                   </div>
                 </section>

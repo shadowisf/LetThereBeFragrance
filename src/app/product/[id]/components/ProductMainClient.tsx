@@ -1,16 +1,10 @@
 "use client";
 
 import FilledButton from "@/src/components/ui/FilledButton";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Heart, Minus, Plus } from "lucide-react";
 import { useAuth } from "@/src/context/AuthContext";
-import {
-  addToWishList,
-  readUserWishList,
-  removeFromWishList,
-} from "../actions";
-import ErrorMessage from "@/src/components/layout/ErrorMessage";
-import SuccessMessage from "@/src/components/layout/SuccessMessage";
+import { useWishlist } from "@/src/context/WishlistContext";
 
 type ProductMainClientProps = {
   product: any;
@@ -18,32 +12,13 @@ type ProductMainClientProps = {
 
 export default function ProductMainClient({ product }: ProductMainClientProps) {
   const { session } = useAuth();
+  const { wishlist, add, remove } = useWishlist();
 
-  const [wishlist, setWishlist] = useState<any[]>([]);
   const [quantity, setQuantity] = useState(1);
   const [selectedSize, setSelectedSize] = useState<string>("Select value");
 
-  const [success, setSuccess] = useState("");
-  const [error, setError] = useState("");
-
   const sizes = [50, 80, 100];
   const isInWishlist = wishlist.includes(product.id);
-
-  useEffect(() => {
-    async function fetchWishList() {
-      if (session) {
-        const { data, error } = await readUserWishList(session.user);
-
-        if (data) {
-          setWishlist(data.map((item) => item.product_id));
-        } else if (error) {
-          setError(error);
-        }
-      }
-    }
-
-    fetchWishList();
-  }, [session]);
 
   function incrementQuantity() {
     setQuantity((q) => q + 1);
@@ -54,28 +29,6 @@ export default function ProductMainClient({ product }: ProductMainClientProps) {
   }
 
   async function addToBag() {}
-
-  async function handleAddToWishList(user: any, product: any) {
-    const { data, error } = await addToWishList(user, product);
-
-    if (data) {
-      setSuccess(data);
-      setWishlist((prev) => [...prev, product.id]);
-    } else if (error) {
-      setError(error);
-    }
-  }
-
-  async function handleRemoveFromWishList(user: any, product: any) {
-    const { data, error } = await removeFromWishList(user, product);
-
-    if (data) {
-      setSuccess(data);
-      setWishlist((prev) => prev.filter((id) => id !== product.id));
-    } else if (error) {
-      setError(error);
-    }
-  }
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 place-items-center">
@@ -91,9 +44,7 @@ export default function ProductMainClient({ product }: ProductMainClientProps) {
           {session && (
             <Heart
               onClick={
-                isInWishlist
-                  ? () => handleRemoveFromWishList(session.user, product)
-                  : () => handleAddToWishList(session.user, product)
+                isInWishlist ? () => remove(product) : () => add(product)
               }
               size={24}
               className="text-black cursor-pointer"
@@ -160,9 +111,6 @@ export default function ProductMainClient({ product }: ProductMainClientProps) {
               </button>
             </div>
           </div>
-
-          {success && <SuccessMessage>{success}</SuccessMessage>}
-          {error && <ErrorMessage>{error}</ErrorMessage>}
 
           <div className="flex items-center gap-8">
             <FilledButton size="xl" onClick={addToBag}>

@@ -14,22 +14,23 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType>({
   session: null,
   loading: true,
-  signOut: async () => {}, // default noop
+  signOut: async () => {},
 });
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const supabase = createClient();
+
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const getInitialSession = async () => {
+    async function getInitialSession() {
       const {
         data: { session },
       } = await supabase.auth.getSession();
       setSession(session);
       setLoading(false);
-    };
+    }
 
     getInitialSession();
 
@@ -44,11 +45,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
   }, [supabase]);
 
-  const signOut = async () => {
+  async function signOut() {
     await supabase.auth.signOut();
     setSession(null);
     redirect("/");
-  };
+  }
 
   return (
     <AuthContext.Provider value={{ session, loading, signOut }}>

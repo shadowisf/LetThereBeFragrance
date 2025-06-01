@@ -1,47 +1,45 @@
 "use client";
 
+import { useWishlist } from "@/src/context/WishlistContext";
 import { Heart } from "lucide-react";
 import Link from "next/link";
 
 type ProductCardHomeProps = {
-  image: string;
-  name: string;
-  price: number;
-  href: string;
+  product: any;
 };
 
-export default function ProductCardHome({
-  image,
-  name,
-  price,
-  href,
-}: ProductCardHomeProps) {
-  function onClickHeart() {}
+export default function ProductCardHome({ product }: ProductCardHomeProps) {
+  const { wishlist, add, remove } = useWishlist();
+
+  const isInWishlist = wishlist.includes(product.id);
 
   return (
     <Link
       className="flex flex-col gap-4 justify-center items-center w-full hover:scale-105 transition-hover duration-300"
-      href={href}
+      href={`/product/${product.id}`}
     >
       <div
         className="w-full aspect-square bg-cover bg-center border p-4 flex justify-end items-start"
         style={{
-          backgroundImage: `url(${image ? image : "/perfume_default.png"})`,
+          backgroundImage: `url(${
+            product.image ? product.image : "/perfume_default.png"
+          })`,
         }}
       >
         <Heart
           size={24}
           className="cursor-pointer"
+          fill={isInWishlist ? "black" : "none"}
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
-            onClickHeart();
+            isInWishlist ? remove(product) : add(product);
           }}
         />
       </div>
       <div className="text-center">
-        <p className="text-xl font-semibold">{name}</p>
-        <p className="text-gray-700 text-md">AED {price}.00</p>
+        <p className="text-xl font-semibold">{product.name}</p>
+        <p className="text-gray-700 text-md">AED {product.price}.00</p>
       </div>
     </Link>
   );

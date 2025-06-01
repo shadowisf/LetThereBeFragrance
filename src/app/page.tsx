@@ -86,13 +86,7 @@ export default async function HomePage() {
           )}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
             {productsForHer?.map((product) => (
-              <ProductCardHome
-                key={product.id}
-                image={"/perfume_default.png"}
-                name={product.name}
-                price={product.price}
-                href={`/product/${product.id}`}
-              />
+              <ProductCardHome key={product.id} product={product} />
             ))}
           </div>
 
@@ -107,13 +101,7 @@ export default async function HomePage() {
           {productsForHim && <ErrorMessage>{productsForHimError}</ErrorMessage>}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
             {productsForHim?.map((product) => (
-              <ProductCardHome
-                key={product.id}
-                image={"/perfume_default.png"}
-                name={product.name}
-                price={product.price}
-                href={`/product/${product.id}`}
-              />
+              <ProductCardHome key={product.id} product={product} />
             ))}
           </div>
 
@@ -130,15 +118,7 @@ export default async function HomePage() {
           )}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
             {productsUnisex?.map((product) => {
-              return (
-                <ProductCardHome
-                  key={product.id}
-                  image={"/perfume_default.png"}
-                  name={product.name}
-                  price={product.price}
-                  href={`/product/${product.id}`}
-                />
-              );
+              return <ProductCardHome key={product.id} product={product} />;
             })}
           </div>
         </section>
@@ -218,13 +198,7 @@ export default async function HomePage() {
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
               {productsNewCollection?.map((product) => (
-                <ProductCardHome
-                  key={product.id}
-                  image={"/perfume_default.png"}
-                  name={product.name}
-                  price={product.price}
-                  href={`/product/${product.id}`}
-                />
+                <ProductCardHome key={product.id} product={product} />
               ))}
             </div>
           </section>
@@ -245,13 +219,7 @@ export default async function HomePage() {
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
               {productsBestSeller?.map((product) => (
-                <ProductCardHome
-                  key={product.id}
-                  image={"/perfume_default.png"}
-                  name={product.name}
-                  price={product.price}
-                  href={`/product/${product.id}`}
-                />
+                <ProductCardHome key={product.id} product={product} />
               ))}
             </div>
           </section>

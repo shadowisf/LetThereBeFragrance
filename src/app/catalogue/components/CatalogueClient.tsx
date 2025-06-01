@@ -170,15 +170,7 @@ export default function CatalogueClient({ data }: CatalogueClientProps) {
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
         {filtered?.map((product) => {
-          return (
-            <ProductCardHome
-              key={product.id}
-              image={"/perfume_default.png"}
-              name={product.name}
-              price={product.price}
-              href={`/product/${product.id}`}
-            />
-          );
+          return <ProductCardHome key={product.id} product={product} />;
         })}
       </div>
     </>

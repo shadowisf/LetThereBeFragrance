@@ -1,7 +1,7 @@
 import { readAllProducts } from "./actions";
 import CatalogueClient from "./components/CatalogueClient";
 
-export default async function Catalogue() {
+export default async function CataloguePage() {
   const { products, productsError } = await readAllProducts();
 
   return (

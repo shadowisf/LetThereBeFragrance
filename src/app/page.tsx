@@ -7,7 +7,7 @@ import FilledButton from "../components/ui/FilledButton";
 import { filterProducts, sortProducts } from "./actions";
 import ErrorMessage from "../components/layout/ErrorMessage";
 
-export default async function Home() {
+export default async function HomePage() {
   const { data: productsForHer, error: productsForHerError } =
     await filterProducts({
       column: "gender",

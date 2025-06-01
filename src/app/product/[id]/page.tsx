@@ -4,7 +4,7 @@ import ProductReviewPolicyClient from "./components/ProductReviewPolicyClient";
 import ProductMainClient from "./components/ProductMainClient";
 import ErrorMessage from "@/src/components/layout/ErrorMessage";
 
-export default async function Product({
+export default async function ProductPage({
   params,
 }: {
   params: Promise<{ id: string }>;

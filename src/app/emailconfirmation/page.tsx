@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import ErrorMessage from "@/src/components/layout/ErrorMessage";
 import FilledButton from "@/src/components/ui/FilledButton";
 
-export default function EmailConfirmation() {
+export default function EmailConfirmationPage() {
   const searchParams = useSearchParams();
 
   const errorDescription = searchParams.get("error_description");

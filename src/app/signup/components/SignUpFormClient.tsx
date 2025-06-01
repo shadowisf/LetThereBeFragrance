@@ -40,7 +40,7 @@ export default function SignUpForm() {
       {/* insert loader here */}
 
       <form className="flex flex-col gap-8" action={handleConfirm}>
-        {error && "pEEEPOO"}
+        {error && <ErrorMessage>{error}</ErrorMessage>}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <input
@@ -123,7 +123,7 @@ export default function SignUpForm() {
         {success && <SuccessMessage>{success}</SuccessMessage>}
 
         <FilledButton size="lg" type="submit">
-          Create Account
+          Sign Up
         </FilledButton>
       </form>
     </>

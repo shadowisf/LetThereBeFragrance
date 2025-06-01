@@ -1,7 +1,7 @@
 import FilledButton from "@/src/components/ui/FilledButton";
 import React from "react";
 
-export default async function Account() {
+export default async function AccountPage() {
   return (
     <>
       <section className="mt-16 py-24 px-6 md:px-16 lg:px-48 space-y-8">

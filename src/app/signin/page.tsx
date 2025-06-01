@@ -1,50 +1,31 @@
-import FilledButton from "../../components/ui/FilledButton";
+import Link from "next/link";
 import SignInForm from "./components/SignInFormClient";
 
-export default function Signin() {
-  /* const handlePasswordReset = async () => {
-    setMessage("");
-    const { error } = await supabase.auth.resetPasswordForEmail(forgotEmail);
-
-    if (error) {
-      setMessage(error.message);
-    } else {
-      setMessage("Password reset email sent. Please check your inbox.");
-      setShowForgotForm(false);
-    }
-  }; */
-
+export default function SignInPage() {
   return (
-    <main className="py-48 px-6 md:px-16 lg:px-48 space-y-8 min-h-screen flex gap-8 ">
-      <section className="border p-8 flex flex-col gap-4">
-        <h1 className="text-3xl">Greetings New Customer!</h1>
+    <main className="py-48 px-6 md:px-16 lg:px-48 space-y-8 min-h-screen grid place-items-center">
+      <section className="border p-8 flex flex-col gap-8 max-w-150">
+        <h1 className="text-3xl font-bold">Sign In</h1>
 
         <p className="text-lg">
-          Create an account now and stay updated with the latest Let There Be
-          Fragrance releases—be the first to experience what’s next!
+          Sign in for a Let There Be Fragrance account to easily view and manage
+          your past orders anytime, all in one place.
         </p>
 
-        <FilledButton size="lg" href="/signup">
-          Create Your Account
-        </FilledButton>
-      </section>
+        <SignInForm />
 
-      <section>
-        <div className="border p-8 flex flex-col gap-4">
-          <h1 className="text-3xl">Already have an account?</h1>
+        <p className="text-sm text-center text-gray-500">
+          Don't have an account?{" "}
+          <Link href={"/signup"}>
+            <u>Sign Up</u>
+          </Link>
+        </p>
 
-          <p className="text-lg">
-            Sign in for a Let There Be Fragrance account to easily view and
-            manage your past orders anytime, all in one place.
-          </p>
+        <Link href="/forgetpassword">
+          <u>Forget Password?</u>
+        </Link>
 
-          <SignInForm />
-
-          <button type="button" className="text-lg text-right underline">
-            Forgot Password?
-          </button>
-
-          {/* {showForgotForm && (
+        {/* {showForgotForm && (
             <div className="p-4 rounded mt-4 space-y-4 border">
               <p className="text-sm">
                 Enter your email to receive a password reset link:
@@ -65,7 +46,6 @@ export default function Signin() {
               {message}
             </div>
           )} */}
-        </div>
       </section>
     </main>
   );

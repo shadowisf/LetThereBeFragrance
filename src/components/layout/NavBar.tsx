@@ -7,8 +7,11 @@ import { Menu, Search, Heart, ShoppingBag, User } from "lucide-react";
 import SideBarWishlist from "./SideBarWishlist";
 import SideBarNav from "./SideBarNav";
 import CartSideBar from "./SideBarBag";
+import { useAuth } from "@/src/context/AuthContext";
 
 export default function NavBar() {
+  const { session } = useAuth();
+
   const [isNavSideBarOpen, setNavSideBarOpen] = useState(false);
   const [isWishListOpen, setWishlistOpen] = useState(false);
   const [isCatalogueOpen, setCatalogueOpen] = useState(false);
@@ -74,28 +77,32 @@ export default function NavBar() {
           </div>
 
           {/* wishlist */}
-          <button
-            onClick={() => {
-              closePanels();
-              setWishlistOpen(true);
-            }}
-            className="text-black flex items-center"
-          >
-            <Heart size={24} />
-          </button>
+          {session && (
+            <button
+              onClick={() => {
+                closePanels();
+                setWishlistOpen(true);
+              }}
+              className="text-black flex items-center"
+            >
+              <Heart size={24} />
+            </button>
+          )}
 
           {/* shopping bag */}
-          <button
-            onClick={() => {
-              closePanels();
-              setCartOpen(true);
-            }}
-            className="text-black flex items-center"
-          >
-            <ShoppingBag size={24} />
-          </button>
+          {session && (
+            <button
+              onClick={() => {
+                closePanels();
+                setCartOpen(true);
+              }}
+              className="text-black flex items-center"
+            >
+              <ShoppingBag size={24} />
+            </button>
+          )}
 
-          <Link href="/signin">
+          <Link href={session ? "/account" : "/signin"}>
             <User size={24} />
           </Link>
         </div>
@@ -114,12 +121,16 @@ export default function NavBar() {
           setShopOpen={setCatalogueOpen}
         />
 
-        <SideBarWishlist
-          isWishListOpen={isWishListOpen}
-          closePanels={closePanels}
-        />
+        {session && (
+          <SideBarWishlist
+            isWishListOpen={isWishListOpen}
+            closePanels={closePanels}
+          />
+        )}
 
-        <CartSideBar isCartOpen={isCartOpen} closePanels={closePanels} />
+        {session && (
+          <CartSideBar isCartOpen={isCartOpen} closePanels={closePanels} />
+        )}
       </div>
     </nav>
   );

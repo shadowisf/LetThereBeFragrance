@@ -1,9 +1,7 @@
-"use server";
-
-import { createClient } from "../../utils/supabase/server";
+import { createClient } from "../../utils/supabase/client";
 
 export async function SignIn(formData: FormData) {
-  const supabase = await createClient();
+  const supabase = createClient();
 
   try {
     const email = formData.get("email")?.toString().trim();

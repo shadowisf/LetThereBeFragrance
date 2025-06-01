@@ -1,6 +1,4 @@
-"use server";
-
-import { createClient } from "../utils/supabase/server";
+import { createClient } from "../utils/supabase/client";
 
 type filterProductsProps = {
   column: string;
@@ -8,7 +6,7 @@ type filterProductsProps = {
 };
 
 export async function filterProducts({ column, value }: filterProductsProps) {
-  const supabase = await createClient();
+  const supabase = createClient();
 
   try {
     const { data, error } = await supabase

@@ -42,22 +42,13 @@ export default function SignUpForm() {
       <form className="flex flex-col gap-8" action={handleConfirm}>
         {error && <ErrorMessage>{error}</ErrorMessage>}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <input
-            type="text"
-            name="firstName"
-            placeholder="First Name"
-            className="border-b py-2 focus:outline-none"
-            required
-          />
-          <input
-            type="text"
-            name="lastName"
-            placeholder="Last Name"
-            className="border-b py-2 focus:outline-none"
-            required
-          />
-        </div>
+        <input
+          type="text"
+          name="fullName"
+          placeholder="Full Name"
+          className="border-b py-2 focus:outline-none"
+          required
+        />
 
         <input
           type="email"

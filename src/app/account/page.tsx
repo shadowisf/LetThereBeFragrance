@@ -1,13 +1,19 @@
-import FilledButton from "@/src/components/ui/FilledButton";
-import React from "react";
+"use client";
 
-export default async function AccountPage() {
+import FilledButton from "@/src/components/ui/FilledButton";
+import { useAuth } from "@/src/context/AuthContext";
+
+export default function AccountPage() {
+  const { session, signOut } = useAuth();
+
   return (
     <>
       <section className="mt-16 py-24 px-6 md:px-16 lg:px-48 space-y-8">
         <div className="flex items-center gap-4">
           <div className="flex-grow border-t border-black" />
-          <h1 className="font-bold text-3xl text-center">Hello, John</h1>
+          <h1 className="font-bold text-3xl text-center">
+            Hello, {session?.user?.user_metadata.display_name}
+          </h1>
           <div className="flex-grow border-t border-black" />
         </div>
 
@@ -25,6 +31,9 @@ export default async function AccountPage() {
         </div>
 
         <FilledButton size="lg">Update Account</FilledButton>
+        <FilledButton size="lg" onClick={signOut}>
+          Sign Out
+        </FilledButton>
       </section>
 
       <section className="py-24 px-6 md:px-16 lg:px-48 space-y-8">

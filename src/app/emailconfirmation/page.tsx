@@ -1,6 +1,6 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
+import { redirect, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import ErrorMessage from "@/src/components/layout/ErrorMessage";
 import FilledButton from "@/src/components/ui/FilledButton";
@@ -15,6 +15,12 @@ export default function EmailConfirmationPage() {
   useEffect(() => {
     if (errorDescription) {
       setError(errorDescription);
+    } else {
+      const timeout = setTimeout(() => {
+        redirect("/");
+      }, 2000);
+
+      return () => clearTimeout(timeout);
     }
   }, []);
 
@@ -32,7 +38,7 @@ export default function EmailConfirmationPage() {
       ) : (
         <>
           <p>Your email has been confirmed.</p>
-          <p>You can now sign in.</p>
+          <p>Redirecting you shortly...</p>
 
           <FilledButton href="/signin" size="lg">
             Sign In

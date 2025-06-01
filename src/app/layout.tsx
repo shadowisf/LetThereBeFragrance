@@ -3,6 +3,7 @@ import { Luxurious_Roman, Quicksand } from "next/font/google";
 import "./globals.css";
 import Footer from "../components/layout/Footer";
 import NavBar from "../components/layout/NavBar";
+import { AuthProvider } from "../context/AuthContext";
 
 export const luxuriousRoman = Luxurious_Roman({
   subsets: ["latin"],
@@ -31,11 +32,13 @@ export default function RootLayout({
       <body
         className={`${quicksand.variable} ${luxuriousRoman.variable} antialiased`}
       >
-        <NavBar />
+        <AuthProvider>
+          <NavBar />
 
-        {children}
+          {children}
 
-        <Footer />
+          <Footer />
+        </AuthProvider>
       </body>
     </html>
   );

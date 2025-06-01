@@ -5,7 +5,6 @@ import { SignIn } from "../actions";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import ErrorMessage from "@/src/components/layout/ErrorMessage";
-import Link from "next/link";
 
 export default function SignInForm() {
   const router = useRouter();
@@ -15,7 +14,7 @@ export default function SignInForm() {
   async function handleSignIn(formData: FormData) {
     const { data, error } = await SignIn(formData);
 
-    if (data?.session) {
+    if (data) {
       router.push("/");
     } else if (error) {
       setError(error);

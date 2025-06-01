@@ -11,9 +11,7 @@ export async function SignUp(formData: FormData) {
   const supabase = await createClient();
 
   try {
-    const firstName = formData.get("firstName")?.toString().trim();
-    const lastName = formData.get("lastName")?.toString().trim();
-    const display_name = `${firstName} ${lastName}`;
+    const display_name = formData.get("fullName")?.toString().trim();
     const email = formData.get("email")?.toString().trim();
     const password = formData.get("password")?.toString();
     const phone = formData.get("phone")?.toString().trim();
@@ -22,8 +20,7 @@ export async function SignUp(formData: FormData) {
     const address = formData.get("address")?.toString().trim();
 
     if (
-      !firstName ||
-      !lastName ||
+      !display_name ||
       !email ||
       !password ||
       !phone ||

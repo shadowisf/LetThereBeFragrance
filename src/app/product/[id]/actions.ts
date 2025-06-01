@@ -7,7 +7,7 @@ export async function readSingleProduct(id: string) {
     const supabase = await createClient();
 
     const { data: product, error: productError } = await supabase
-      .from("Product")
+      .from("product")
       .select("*")
       .eq("id", id)
       .single();
@@ -32,7 +32,7 @@ export async function readSuggestedPerfumes(id: string) {
     const supabase = await createClient();
 
     const { data: product, error: productError } = await supabase
-      .from("Product")
+      .from("product")
       .select("concentration, gender")
       .eq("id", id)
       .single();
@@ -44,7 +44,7 @@ export async function readSuggestedPerfumes(id: string) {
     const { concentration, gender } = product;
 
     const { data: suggested, error: suggestedError } = await supabase
-      .from("Product")
+      .from("product")
       .select("*")
       .neq("id", id)
       .or(`concentration.eq.${concentration},gender.eq.${gender}`)

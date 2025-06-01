@@ -5,7 +5,7 @@ export async function readAllProducts() {
     const supabase = await createClient();
 
     const { data: products, error: productsError } = await supabase
-      .from("Product")
+      .from("product")
       .select("*");
 
     if (productsError) {

@@ -8,35 +8,31 @@ import { filterProducts, sortProducts } from "./actions";
 import ErrorMessage from "../components/layout/ErrorMessage";
 
 export default async function Home() {
-  const { products: productsForHer, productsError: productsForHerError } =
+  const { data: productsForHer, error: productsForHerError } =
     await filterProducts({
       column: "gender",
       value: "Her",
     });
-  const { products: productsForHim, productsError: productsForHimError } =
+  const { data: productsForHim, error: productsForHimError } =
     await filterProducts({
       column: "gender",
       value: "Him",
     });
-  const { products: productsUnisex, productsError: productsUnisexError } =
+  const { data: productsUnisex, error: productsUnisexError } =
     await filterProducts({
       column: "gender",
       value: "Unisex",
     });
-  const {
-    products: productsNewCollection,
-    productsError: productsNewCollectionError,
-  } = await filterProducts({
-    column: "metadata->>collection",
-    value: "2025",
-  });
-  const {
-    products: productsBestSeller,
-    productsError: productsBestSellerError,
-  } = await sortProducts({
-    column: "sales",
-    ascending: false,
-  });
+  const { data: productsNewCollection, error: productsNewCollectionError } =
+    await filterProducts({
+      column: "metadata->>collection",
+      value: "2025",
+    });
+  const { data: productsBestSeller, error: productsBestSellerError } =
+    await sortProducts({
+      column: "sales",
+      ascending: false,
+    });
 
   return (
     <>
@@ -84,34 +80,72 @@ export default async function Home() {
 
       <main className="space-y-48 py-48">
         {/* popular fragrance */}
-        {productsForHerError || productsForHimError || productsUnisexError ? (
-          <ErrorMessage>
-            There was an error displaying popular fragrances.
-            <br />
-            Error:{" "}
-            {productsForHerError?.message ||
-              productsForHimError?.message ||
-              productsUnisexError?.message}
-          </ErrorMessage>
-        ) : (
-          <section className="px-6 md:px-16 lg:px-48 space-y-8">
-            <div className="flex items-center gap-4">
-              <h1 className="font-bold text-3xl text-center">
-                Popular Fragrance
-              </h1>
-              <div className="flex-grow border-t border-black" />
-            </div>
+        <section className="px-6 md:px-16 lg:px-48 space-y-8">
+          <div className="flex items-center gap-4">
+            <h1 className="font-bold text-3xl text-center">
+              Popular Fragrance
+            </h1>
+            <div className="flex-grow border-t border-black" />
+          </div>
 
-            <br />
+          <br />
 
-            <div className="flex justify-start">
-              <ArrowButton type="right" href="/catalogue?filter=for+her">
-                For Her
-              </ArrowButton>
-            </div>
+          <div className="flex justify-start">
+            <ArrowButton type="right" href="/catalogue?filter=for+her">
+              For Her
+            </ArrowButton>
+          </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
-              {productsForHer?.map((product) => (
+          {productsForHerError && (
+            <ErrorMessage>{productsForHerError}</ErrorMessage>
+          )}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
+            {productsForHer?.map((product) => (
+              <ProductCardHome
+                key={product.id}
+                image={"/perfume_default.png"}
+                name={product.name}
+                price={product.price}
+                href={`/product/${product.id}`}
+              />
+            ))}
+          </div>
+
+          <br />
+
+          <div className="flex justify-end">
+            <ArrowButton type="left" href="/catalogue?filter=for+him">
+              For Him
+            </ArrowButton>
+          </div>
+
+          {productsForHim && <ErrorMessage>{productsForHimError}</ErrorMessage>}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
+            {productsForHim?.map((product) => (
+              <ProductCardHome
+                key={product.id}
+                image={"/perfume_default.png"}
+                name={product.name}
+                price={product.price}
+                href={`/product/${product.id}`}
+              />
+            ))}
+          </div>
+
+          <br />
+
+          <div className="flex justify-start">
+            <ArrowButton type="right" href="/catalogue?filter=unisex">
+              Unisex
+            </ArrowButton>
+          </div>
+
+          {productsUnisexError && (
+            <ErrorMessage>{productsUnisexError}</ErrorMessage>
+          )}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
+            {productsUnisex?.map((product) => {
+              return (
                 <ProductCardHome
                   key={product.id}
                   image={"/perfume_default.png"}
@@ -119,52 +153,10 @@ export default async function Home() {
                   price={product.price}
                   href={`/product/${product.id}`}
                 />
-              ))}
-            </div>
-
-            <br />
-
-            <div className="flex justify-end">
-              <ArrowButton type="left" href="/catalogue?filter=for+him">
-                For Him
-              </ArrowButton>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
-              {productsForHim?.map((product) => (
-                <ProductCardHome
-                  key={product.id}
-                  image={"/perfume_default.png"}
-                  name={product.name}
-                  price={product.price}
-                  href={`/product/${product.id}`}
-                />
-              ))}
-            </div>
-
-            <br />
-
-            <div className="flex justify-start">
-              <ArrowButton type="right" href="/catalogue?filter=unisex">
-                Unisex
-              </ArrowButton>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
-              {productsUnisex?.map((product) => {
-                return (
-                  <ProductCardHome
-                    key={product.id}
-                    image={"/perfume_default.png"}
-                    name={product.name}
-                    price={product.price}
-                    href={`/product/${product.id}`}
-                  />
-                );
-              })}
-            </div>
-          </section>
-        )}
+              );
+            })}
+          </div>
+        </section>
 
         {/* about us */}
         <section className="px-6 md:px-16 lg:px-48 space-y-12">
@@ -231,11 +223,7 @@ export default async function Home() {
 
         {/* new collection */}
         {productsNewCollectionError ? (
-          <ErrorMessage>
-            There was an error displaying new collection fragrances.
-            <br />
-            Error: {productsNewCollectionError.message}
-          </ErrorMessage>
+          <ErrorMessage>{productsNewCollectionError}</ErrorMessage>
         ) : (
           <section className=" px-6 md:px-16 lg:px-48 space-y-8">
             <div className="flex items-center gap-4">
@@ -261,8 +249,6 @@ export default async function Home() {
         {productsBestSellerError ? (
           <ErrorMessage>
             There was an error displaying best seller fragrances.
-            <br />
-            Error: {productsBestSellerError.message}
           </ErrorMessage>
         ) : (
           <section className="px-6 md:px-16 lg:px-48 space-y-8">

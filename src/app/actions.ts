@@ -8,27 +8,30 @@ type filterProductsProps = {
 };
 
 export async function filterProducts({ column, value }: filterProductsProps) {
-  try {
-    const supabase = await createClient();
+  const supabase = await createClient();
 
-    const { data: products, error: productsError } = await supabase
-      .from("Product")
+  try {
+    const { data, error } = await supabase
+      .from("product")
       .select("*")
       .eq(column, value)
       .limit(4);
 
-    if (productsError) {
-      throw new Error(productsError.message);
+    if (error) {
+      console.error(error.message);
+      throw new Error("There was a problem displaying the products.");
     }
 
     return {
-      products,
+      data,
+      error: null,
     };
-  } catch (e) {
-    const errorMessage = (e as Error).message;
-
-    console.error(errorMessage);
-    return { productsError: { message: errorMessage } };
+  } catch (error) {
+    console.error(error as Error);
+    return {
+      data: null,
+      error: (error as Error).message,
+    };
   }
 }
 
@@ -38,26 +41,29 @@ type sortProductsProps = {
 };
 
 export async function sortProducts({ column, ascending }: sortProductsProps) {
-  try {
-    const supabase = await createClient();
+  const supabase = await createClient();
 
-    const { data: products, error: productsError } = await supabase
-      .from("Product")
+  try {
+    const { data, error } = await supabase
+      .from("product")
       .select("*")
       .order(column, { ascending: ascending })
       .limit(4);
 
-    if (productsError) {
-      throw new Error(productsError.message);
+    if (error) {
+      console.error(error.message);
+      throw new Error("There was a problem displaying the products.");
     }
 
     return {
-      products,
+      data,
+      error: null,
     };
-  } catch (e) {
-    const errorMessage = (e as Error).message;
-
-    console.error(errorMessage);
-    return { productsError: { message: errorMessage } };
+  } catch (error) {
+    console.error(error as Error);
+    return {
+      data: null,
+      error: (error as Error).message,
+    };
   }
 }

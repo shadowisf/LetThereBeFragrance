@@ -4,20 +4,20 @@ import Button from "../components/ui/FilledButton";
 import ArrowButton from "../components/ui/ArrowButton";
 import ProductCardHome from "../components/cards/ProductCardHome";
 import FilledButton from "../components/ui/FilledButton";
-import { filterProducts, sortProducts } from "./actions";
 import ErrorMessage from "../components/layout/ErrorMessage";
+import { filterFragrances, sortFragrances } from "../utils/general/product";
 
 export default async function HomePage() {
   const { data: productsForHer, error: productsForHerError } =
-    await filterProducts("gender", "Her");
+    await filterFragrances("gender", "Her");
   const { data: productsForHim, error: productsForHimError } =
-    await filterProducts("gender", "Him");
+    await filterFragrances("gender", "Him");
   const { data: productsUnisex, error: productsUnisexError } =
-    await filterProducts("gender", "Unisex");
+    await filterFragrances("gender", "Unisex");
   const { data: productsNewCollection, error: productsNewCollectionError } =
-    await filterProducts("metadata->>collection", "2025");
+    await filterFragrances("metadata->>collection", "2025");
   const { data: productsBestSeller, error: productsBestSellerError } =
-    await sortProducts("sales", false);
+    await sortFragrances("sales", false);
 
   return (
     <>

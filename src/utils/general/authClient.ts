@@ -1,3 +1,5 @@
+"use client";
+
 import { createClient } from "../../utils/supabase/client";
 
 export async function signIn(formData: FormData) {

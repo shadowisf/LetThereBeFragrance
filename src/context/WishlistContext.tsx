@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState, ReactNode } from "react";
 import { useAuth } from "./AuthContext";
-import { addToWishList, removeFromWishList } from "../app/actions";
+import { addToWishList, removeFromWishList } from "../utils/general/wishlist";
 
 interface WishlistContextType {
   wishlist: number[];

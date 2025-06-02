@@ -5,7 +5,8 @@ import Footer from "../components/layout/Footer";
 import NavBar from "../components/layout/NavBar";
 import { AuthProvider } from "../context/AuthContext";
 import WishlistProvider from "../context/WishlistContext";
-import { readSelfSession, readUserWishList } from "./actions";
+import { readSelfSession } from "../utils/general/authServer";
+import { readUserWishList } from "../utils/general/wishlist";
 
 export const luxuriousRoman = Luxurious_Roman({
   subsets: ["latin"],

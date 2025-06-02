@@ -2,7 +2,7 @@ import Image from "next/image";
 import PromoBar from "../components/layout/PromoBar";
 import Button from "../components/ui/FilledButton";
 import ArrowButton from "../components/ui/ArrowButton";
-import ProductCardHome from "../components/cards/ProductCardHome";
+import ProductCardHome from "../components/cards/ProductCard";
 import FilledButton from "../components/ui/FilledButton";
 import ErrorMessage from "../components/layout/ErrorMessage";
 import { filterFragrances, sortFragrances } from "../utils/general/product";

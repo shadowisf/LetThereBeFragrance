@@ -1,7 +1,6 @@
 "use client";
 
 import FilledButton from "@/src/components/ui/FilledButton";
-import { signUp } from "../actions";
 import { startTransition, useState, useTransition } from "react";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
@@ -9,6 +8,7 @@ import { CountryDropdown, RegionDropdown } from "react-country-region-selector";
 import { E164Number } from "libphonenumber-js";
 import SuccessMessage from "@/src/components/layout/SuccessMessage";
 import ErrorMessage from "@/src/components/layout/ErrorMessage";
+import { signUp } from "@/src/utils/general/authServer";
 
 export default function SignUpForm() {
   const [isPending, startTransition] = useTransition();

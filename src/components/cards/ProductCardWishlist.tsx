@@ -15,7 +15,7 @@ export default function ProductCardWishlist({
   const { remove } = useWishlist();
 
   const [quantity, setQuantity] = useState(1);
-  const [selectedSize, setSelectedSize] = useState("Select value");
+  const [selectedSize, setSelectedSize] = useState(0);
 
   const sizes = [50, 80, 100];
 
@@ -27,7 +27,7 @@ export default function ProductCardWishlist({
     setQuantity((q) => (q > 1 ? q - 1 : 1));
   }
 
-  function onClickAddToBag() {}
+  function handleAddToBag() {}
 
   return (
     <section className="flex gap-4 items-start w-full">
@@ -72,13 +72,13 @@ export default function ProductCardWishlist({
         <div className="md:flex justify-between items-center w-full">
           <p className="text-xl font-semibold">{product.name}</p>
           <p className="text-gray-700 text-sm whitespace-nowrap">
-            {product.price} AED
+            AED {product.price}
           </p>
         </div>
 
         <div className="relative w-full">
           <select
-            onChange={(e) => setSelectedSize(e.target.value)}
+            onChange={(e) => setSelectedSize(Number(e.target.value))}
             value={selectedSize}
             className="w-full border text-sm p-2 pr-10 focus:outline-none focus:ring-0 appearance-none"
           >
@@ -95,7 +95,7 @@ export default function ProductCardWishlist({
           </div>
         </div>
 
-        <FilledButton onClick={onClickAddToBag} size="sm">
+        <FilledButton onClick={handleAddToBag} size="sm">
           Add To Bag
         </FilledButton>
       </div>

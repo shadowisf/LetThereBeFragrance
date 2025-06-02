@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState, ReactNode } from "react";
 import { useAuth } from "./AuthContext";
-import { addToWishList, removeFromWishList } from "../utils/general/wishlist";
+import { addToWishlist, removeFromWishlist } from "../utils/general/wishlist";
 
 interface WishlistContextType {
   wishlist: number[];
@@ -21,16 +21,19 @@ export default function WishlistProvider({
   initialWishlist,
 }: {
   children: ReactNode;
-  initialWishlist: any[]; // array of product objects
+  initialWishlist: any[];
 }) {
   const { session } = useAuth();
 
   const [wishlist, setWishlist] = useState<any[]>(initialWishlist || []);
 
   async function add(product: any) {
-    if (!session?.user) return;
+    if (!session?.user) {
+      alert("Please sign in to add fragrances to your wishlist.");
+      return;
+    }
 
-    const { error } = await addToWishList(session.user, product);
+    const { error } = await addToWishlist(session.user, product);
     if (error) {
       console.error(error);
       return;
@@ -44,9 +47,12 @@ export default function WishlistProvider({
   }
 
   async function remove(product: any) {
-    if (!session?.user) return;
+    if (!session?.user) {
+      alert("Please sign in to remove fragrances from your wishlist.");
+      return;
+    }
 
-    const { error } = await removeFromWishList(session.user, product);
+    const { error } = await removeFromWishlist(session.user, product);
     if (error) {
       console.error(error);
       return;

@@ -5,6 +5,8 @@ import { useState } from "react";
 import { Heart, Minus, Plus } from "lucide-react";
 import { useAuth } from "@/src/context/AuthContext";
 import { useWishlist } from "@/src/context/WishlistContext";
+import { addToBag } from "@/src/utils/general/bag";
+import ErrorMessage from "@/src/components/layout/ErrorMessage";
 
 type ProductMainClientProps = {
   product: any;
@@ -14,8 +16,10 @@ export default function ProductMainClient({ product }: ProductMainClientProps) {
   const { session } = useAuth();
   const { wishlist, add, remove } = useWishlist();
 
+  const [error, setError] = useState("");
+
   const [quantity, setQuantity] = useState(1);
-  const [selectedSize, setSelectedSize] = useState<string>("Select value");
+  const [selectedSize, setSelectedSize] = useState(0);
 
   const sizes = [50, 80, 100];
   const isInWishlist = wishlist.some((item: any) => item.id === product.id);
@@ -28,7 +32,23 @@ export default function ProductMainClient({ product }: ProductMainClientProps) {
     setQuantity((q) => (q > 1 ? q - 1 : 1));
   }
 
-  async function addToBag() {}
+  async function handleAddToBag() {
+    if (!session?.user) {
+      alert("Please sign in to add fragrances to your bag.");
+      return;
+    }
+
+    const { error } = await addToBag(
+      session.user,
+      product,
+      quantity,
+      selectedSize
+    );
+
+    if (error) {
+      setError(error);
+    }
+  }
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 place-items-center">
@@ -41,16 +61,12 @@ export default function ProductMainClient({ product }: ProductMainClientProps) {
             })`,
           }}
         >
-          {session && (
-            <Heart
-              onClick={
-                isInWishlist ? () => remove(product) : () => add(product)
-              }
-              size={24}
-              className="text-black cursor-pointer"
-              fill={isInWishlist ? "black" : "none"}
-            />
-          )}
+          <Heart
+            onClick={isInWishlist ? () => remove(product) : () => add(product)}
+            size={24}
+            className="text-black cursor-pointer"
+            fill={isInWishlist ? "black" : "none"}
+          />
         </div>
       </section>
 
@@ -75,11 +91,11 @@ export default function ProductMainClient({ product }: ProductMainClientProps) {
             <span>Size:</span>
             <div className="relative w-full">
               <select
-                onChange={(e) => setSelectedSize(e.target.value)}
+                onChange={(e) => setSelectedSize(Number(e.target.value))}
                 value={selectedSize}
                 className="w-full border text-sm p-2 pr-10 focus:outline-none focus:ring-0 appearance-none"
               >
-                <option value="Select size">Select size</option>
+                <option value={0}>Select size</option>
                 {sizes.map((size) => (
                   <option key={size} value={size}>
                     {size}ml
@@ -112,11 +128,14 @@ export default function ProductMainClient({ product }: ProductMainClientProps) {
             </div>
           </div>
 
+          {error && <ErrorMessage>{error}</ErrorMessage>}
+
           <div className="flex items-center gap-8">
-            <FilledButton size="xl" onClick={addToBag}>
+            <FilledButton size="xl" onClick={handleAddToBag}>
               Add To Bag
             </FilledButton>
-            <div className="text-xl font-semibold">AED {product.price}.00</div>
+
+            <div className="text-xl font-semibold">AED {product.price}</div>
           </div>
         </div>
       </div>

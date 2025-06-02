@@ -6,7 +6,7 @@ import NavBar from "../components/layout/NavBar";
 import { AuthProvider } from "../context/AuthContext";
 import WishlistProvider from "../context/WishlistContext";
 import { readSelfSession } from "../utils/general/authServer";
-import { readUserWishList } from "../utils/general/wishlist";
+import { readUserWishlist } from "../utils/general/wishlist";
 
 export const luxuriousRoman = Luxurious_Roman({
   subsets: ["latin"],
@@ -35,7 +35,7 @@ export default async function RootLayout({
   const { data: session } = await readSelfSession();
 
   if (session?.session) {
-    const { data } = await readUserWishList(session.session.user);
+    const { data } = await readUserWishlist(session.session.user);
     productsInWishlist = data ?? [];
 
     console.log(data);

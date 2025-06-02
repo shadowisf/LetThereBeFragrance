@@ -2,7 +2,7 @@
 
 import { createClient } from "../supabase/server";
 
-export async function readUserWishList(user: any) {
+export async function readUserWishlist(user: any) {
   const supabase = await createClient();
 
   try {
@@ -42,7 +42,7 @@ export async function readUserWishList(user: any) {
   }
 }
 
-export async function addToWishList(user: any, product: any) {
+export async function addToWishlist(user: any, product: any) {
   const supabase = await createClient();
 
   try {
@@ -54,12 +54,12 @@ export async function addToWishList(user: any, product: any) {
     if (error) {
       console.error(error);
       throw new Error(
-        "There was a problem adding the product to the wishlist."
+        "There was a problem adding the fragrance to your wishlist."
       );
     }
 
     return {
-      data: "Fragrance added to wishlist.",
+      data: "Fragrance added to your wishlist.",
       error: null,
     };
   } catch (error) {
@@ -71,7 +71,7 @@ export async function addToWishList(user: any, product: any) {
   }
 }
 
-export async function removeFromWishList(user: any, product: any) {
+export async function removeFromWishlist(user: any, product: any) {
   const supabase = await createClient();
 
   try {
@@ -84,12 +84,12 @@ export async function removeFromWishList(user: any, product: any) {
     if (error) {
       console.error(error);
       throw new Error(
-        "There was a problem removing the product from the wishlist."
+        "There was a problem removing the fragrance from your wishlist."
       );
     }
 
     return {
-      data: "Fragrance removed from wishlist.",
+      data: "Fragrance removed from your wishlist.",
       error: null,
     };
   } catch (error) {

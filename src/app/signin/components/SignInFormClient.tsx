@@ -1,7 +1,10 @@
 "use client";
 
 import FilledButton from "@/src/components/ui/FilledButton";
+<<<<<<< HEAD
 
+=======
+>>>>>>> 45706c5 (added add to bag)
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import ErrorMessage from "@/src/components/layout/ErrorMessage";

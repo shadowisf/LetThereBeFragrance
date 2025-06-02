@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import ProductCardHome from "../../../components/cards/ProductCardHome";
+import ProductCardHome from "../../../components/cards/ProductCard";
 import { useSearchParams, useRouter } from "next/navigation";
 
 type CatalogueClientProps = {

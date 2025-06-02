@@ -28,22 +28,20 @@ export default function ProductCardHome({ product }: ProductCardHomeProps) {
           })`,
         }}
       >
-        {session && (
-          <Heart
-            size={24}
-            className="cursor-pointer"
-            fill={isInWishlist ? "black" : "none"}
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              isInWishlist ? remove(product) : add(product);
-            }}
-          />
-        )}
+        <Heart
+          size={24}
+          className="cursor-pointer"
+          fill={isInWishlist ? "black" : "none"}
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            isInWishlist ? remove(product) : add(product);
+          }}
+        />
       </div>
       <div className="text-center">
         <p className="text-xl font-semibold">{product.name}</p>
-        <p className="text-gray-700 text-md">AED {product.price}.00</p>
+        <p className="text-gray-700 text-md">AED {product.price}</p>
       </div>
     </Link>
   );

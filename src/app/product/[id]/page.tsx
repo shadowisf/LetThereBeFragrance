@@ -1,6 +1,6 @@
-import ProductCardHome from "@/src/components/cards/ProductCardHome";
+import ProductCardHome from "@/src/components/cards/ProductCard";
 import ProductReviewPolicyClient from "./components/ProductReviewPolicyClient";
-import ProductMainClient from "./components/ProductMainClient";
+import ProductMainClient from "./components/ProductCardClient";
 import ErrorMessage from "@/src/components/layout/ErrorMessage";
 import {
   readOneFragrance,

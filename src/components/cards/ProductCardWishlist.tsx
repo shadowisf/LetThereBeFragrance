@@ -1,24 +1,23 @@
 "use client";
 
-import { Heart, Minus, Plus, Trash } from "lucide-react";
+import { Minus, Plus, Trash } from "lucide-react";
 import { useState } from "react";
 import FilledButton from "../ui/FilledButton";
+import { useWishlist } from "@/src/context/WishlistContext";
 
 type ProductCardWishlistProps = {
-  image: string;
-  name: string;
-  price: number;
+  product: any;
 };
 
 export default function ProductCardWishlist({
-  image,
-  name,
-  price,
+  product,
 }: ProductCardWishlistProps) {
-  const [quantity, setQuantity] = useState(1);
-  const [selectedSize, setSelectedSize] = useState<string>("Select value");
+  const { remove } = useWishlist();
 
-  const sizes = ["50 ml", "80 ml", "100 ml"];
+  const [quantity, setQuantity] = useState(1);
+  const [selectedSize, setSelectedSize] = useState("Select value");
+
+  const sizes = [50, 80, 100];
 
   function incrementQuantity() {
     setQuantity((q) => q + 1);
@@ -28,11 +27,7 @@ export default function ProductCardWishlist({
     setQuantity((q) => (q > 1 ? q - 1 : 1));
   }
 
-  function onClickHeart() {}
-
   function onClickAddToBag() {}
-
-  function onClickTrash() {}
 
   return (
     <section className="flex gap-4 items-start w-full">
@@ -40,7 +35,9 @@ export default function ProductCardWishlist({
         <div
           className="w-32 h-32 bg-cover bg-center border flex justify-end items-start p-2 shrink-0"
           style={{
-            backgroundImage: `url(${image ? image : "/perfume_default.png"})`,
+            backgroundImage: `url(${
+              product.image ? product.image : "/perfume_default.png"
+            })`,
           }}
         ></div>
 
@@ -63,7 +60,7 @@ export default function ProductCardWishlist({
             </button>
           </div>
           <button
-            onClick={onClickTrash}
+            onClick={() => remove(product)}
             className="border p-1 hover:shadow-lg hover:scale-105 transition-hover duration-300"
           >
             <Trash size={16} />
@@ -73,9 +70,9 @@ export default function ProductCardWishlist({
 
       <div className="flex flex-col gap-2 w-full">
         <div className="md:flex justify-between items-center w-full">
-          <p className="text-xl font-semibold">{name}</p>
+          <p className="text-xl font-semibold">{product.name}</p>
           <p className="text-gray-700 text-sm whitespace-nowrap">
-            AED {price}.00
+            {product.price} AED
           </p>
         </div>
 
@@ -85,12 +82,10 @@ export default function ProductCardWishlist({
             value={selectedSize}
             className="w-full border text-sm p-2 pr-10 focus:outline-none focus:ring-0 appearance-none"
           >
-            <option disabled value="Select size">
-              Select size
-            </option>
+            <option value="Select size">Select size</option>
             {sizes.map((size) => (
               <option key={size} value={size}>
-                {size}
+                {size}ml
               </option>
             ))}
           </select>

@@ -29,13 +29,13 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  let wishlistIds: number[] = [];
+  let productsInWishlist: any[] = [];
 
   const { data: session } = await readSelfSession();
 
   if (session?.session) {
     const { data } = await readUserWishList(session.session.user);
-    wishlistIds = data?.map((item) => item.product_id) ?? [];
+    productsInWishlist = data ?? [];
 
     console.log(data);
   }
@@ -46,7 +46,7 @@ export default async function RootLayout({
         className={`${quicksand.variable} ${luxuriousRoman.variable} antialiased`}
       >
         <AuthProvider initialSession={session?.session}>
-          <WishlistProvider initialWishlist={wishlistIds}>
+          <WishlistProvider initialWishlist={productsInWishlist}>
             <NavBar />
             {children}
             <Footer />

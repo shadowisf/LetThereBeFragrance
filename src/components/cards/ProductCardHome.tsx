@@ -13,7 +13,7 @@ export default function ProductCardHome({ product }: ProductCardHomeProps) {
   const { session } = useAuth();
   const { wishlist, add, remove } = useWishlist();
 
-  const isInWishlist = wishlist.includes(product.id);
+  const isInWishlist = wishlist.some((item: any) => item.id === product.id);
 
   return (
     <Link

@@ -79,10 +79,23 @@ export async function readUserWishList(user: any) {
   const supabase = await createClient();
 
   try {
-    const { data, error } = await supabase
+    const { data: wishlistData, error: wishlistError } = await supabase
       .from("wishlist")
       .select("product_id")
       .eq("user_id", user.id);
+
+    if (wishlistError) {
+      console.error(wishlistError);
+      throw new Error("There was a problem retrieving your wishlist.");
+    }
+
+    const { data, error } = await supabase
+      .from("product")
+      .select("*")
+      .in(
+        "id",
+        wishlistData.map((item: any) => item.product_id)
+      );
 
     if (error) {
       console.error(error);

@@ -21,11 +21,11 @@ export default function WishlistProvider({
   initialWishlist,
 }: {
   children: ReactNode;
-  initialWishlist: number[];
+  initialWishlist: any[]; // array of product objects
 }) {
   const { session } = useAuth();
 
-  const [wishlist, setWishlist] = useState<number[]>(initialWishlist || []);
+  const [wishlist, setWishlist] = useState<any[]>(initialWishlist || []);
 
   async function add(product: any) {
     if (!session?.user) return;
@@ -36,7 +36,11 @@ export default function WishlistProvider({
       return;
     }
 
-    setWishlist((prev) => [...prev, product.id]);
+    setWishlist((prev) => {
+      const alreadyExists = prev.some((item) => item.id === product.id);
+      if (alreadyExists) return prev;
+      return [...prev, product];
+    });
   }
 
   async function remove(product: any) {
@@ -48,7 +52,7 @@ export default function WishlistProvider({
       return;
     }
 
-    setWishlist((prev) => prev.filter((id) => id !== product.id));
+    setWishlist((prev) => prev.filter((item) => item.id !== product.id));
   }
 
   return (

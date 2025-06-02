@@ -18,7 +18,7 @@ export default function ProductMainClient({ product }: ProductMainClientProps) {
   const [selectedSize, setSelectedSize] = useState<string>("Select value");
 
   const sizes = [50, 80, 100];
-  const isInWishlist = wishlist.includes(product.id);
+  const isInWishlist = wishlist.some((item: any) => item.id === product.id);
 
   function incrementQuantity() {
     setQuantity((q) => q + 1);

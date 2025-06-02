@@ -1,10 +1,11 @@
 "use client";
 
 import FilledButton from "@/src/components/ui/FilledButton";
-import { signIn } from "../actions";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import ErrorMessage from "@/src/components/layout/ErrorMessage";
+import { signIn } from "@/src/utils/general/authClient";
 
 export default function SignInForm() {
   const router = useRouter();

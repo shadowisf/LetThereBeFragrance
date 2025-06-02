@@ -1,7 +1,7 @@
 "use client";
 
 import FilledButton from "@/src/components/ui/FilledButton";
-import { SignUp } from "../actions";
+import { signUp } from "../actions";
 import { startTransition, useState, useTransition } from "react";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
@@ -21,7 +21,7 @@ export default function SignUpForm() {
 
   async function handleConfirm(formData: FormData) {
     startTransition(async () => {
-      const { data, error } = await SignUp(formData);
+      const { data, error } = await signUp(formData);
 
       if (data) {
         setSuccess(data);

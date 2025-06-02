@@ -28,50 +28,13 @@ export default function SideBarWishlist({
       <div className="pb-8 px-6 space-y-8 text-lg">
         <div className="border-b flex justify-between items-center">
           <h1 className="text-3xl">Your Wishlist</h1>
-          <h2>3 items</h2>
+          <h2>{wishlist.length} items</h2>
         </div>
 
         <div className="space-y-8">
-          <ProductCardWishlist
-            image="/perfume_default.png"
-            name="Product name"
-            price={255}
-          />
-          <ProductCardWishlist
-            image="/perfume_default.png"
-            name="Product"
-            price={255}
-          />
-          <ProductCardWishlist
-            image="/perfume_default.png"
-            name="Product name"
-            price={255}
-          />
-          <ProductCardWishlist
-            image="/perfume_default.png"
-            name="Product name"
-            price={255}
-          />
-          <ProductCardWishlist
-            image="/perfume_default.png"
-            name="Product name"
-            price={255}
-          />
-          <ProductCardWishlist
-            image="/perfume_default.png"
-            name="Product name"
-            price={255}
-          />
-          <ProductCardWishlist
-            image="/perfume_default.png"
-            name="Product name"
-            price={255}
-          />
-          <ProductCardWishlist
-            image="/perfume_default.png"
-            name="Product name"
-            price={255}
-          />
+          {wishlist.map((product: any) => (
+            <ProductCardWishlist key={product.id} product={product} />
+          ))}
         </div>
       </div>
     </div>

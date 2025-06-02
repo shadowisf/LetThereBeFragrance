@@ -1,9 +1,9 @@
 import ErrorMessage from "@/src/components/layout/ErrorMessage";
-import { readAllProducts } from "./actions";
 import CatalogueClient from "./components/CatalogueClient";
+import { readAllFragrances } from "@/src/utils/general/product";
 
 export default async function CataloguePage() {
-  const { data, error } = await readAllProducts();
+  const { data, error } = await readAllFragrances();
 
   return (
     <main className="py-48 px-6 md:px-16 lg:px-48 space-y-8">

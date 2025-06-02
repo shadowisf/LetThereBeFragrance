@@ -1,9 +1,9 @@
 "use server";
 
-import { createClient } from "@/src/utils/supabase/server";
+import { createClient } from "../supabase/server";
 import { createClient as createServiceClient } from "@supabase/supabase-js";
 
-export async function SignUp(formData: FormData) {
+export async function signUp(formData: FormData) {
   const supabaseService = createServiceClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY!
@@ -75,5 +75,22 @@ export async function SignUp(formData: FormData) {
       data: null,
       error: (error as Error).message,
     };
+  }
+}
+
+export async function readSelfSession() {
+  const supabase = await createClient();
+
+  try {
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error) {
+      console.error(error);
+    }
+
+    return { data, error: null };
+  } catch (error) {
+    console.error(error);
+    return { data: null, error: (error as Error).message };
   }
 }

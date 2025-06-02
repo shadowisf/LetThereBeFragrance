@@ -1,8 +1,11 @@
 import ProductCardHome from "@/src/components/cards/ProductCardHome";
-import { readSingleProduct, readSuggestedPerfumes } from "./actions";
 import ProductReviewPolicyClient from "./components/ProductReviewPolicyClient";
 import ProductMainClient from "./components/ProductMainClient";
 import ErrorMessage from "@/src/components/layout/ErrorMessage";
+import {
+  readOneFragrance,
+  readSuggestedFragrances,
+} from "@/src/utils/general/product";
 
 export default async function ProductPage({
   params,
@@ -10,12 +13,12 @@ export default async function ProductPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const { data: product, error: productError } = await readSingleProduct(id);
+  const { data: product, error: productError } = await readOneFragrance(id);
   const { data: suggested, error: suggestedError } =
-    await readSuggestedPerfumes(id);
+    await readSuggestedFragrances(id);
 
   return (
-    <main className="min-h-125 space-y-48 py-48">
+    <main className="space-y-48 py-48">
       {productError ? (
         <section className="px-6 md:px-16 lg:px-48 space-y-8">
           <ErrorMessage>{productError}</ErrorMessage>

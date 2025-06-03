@@ -2,7 +2,7 @@ import Image from "next/image";
 import PromoBar from "../components/layout/PromoBar";
 import Button from "../components/ui/FilledButton";
 import ArrowButton from "../components/ui/ArrowButton";
-import ProductCardHome from "../components/cards/ProductCard";
+import FragranceCardHome from "../components/cards/FragranceCard";
 import FilledButton from "../components/ui/FilledButton";
 import ErrorMessage from "../components/layout/ErrorMessage";
 import { filterFragrances, sortFragrances } from "../utils/general/product";
@@ -86,7 +86,7 @@ export default async function HomePage() {
           )}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
             {productsForHer?.map((product) => (
-              <ProductCardHome key={product.id} product={product} />
+              <FragranceCardHome key={product.id} product={product} />
             ))}
           </div>
 
@@ -101,7 +101,7 @@ export default async function HomePage() {
           {productsForHim && <ErrorMessage>{productsForHimError}</ErrorMessage>}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
             {productsForHim?.map((product) => (
-              <ProductCardHome key={product.id} product={product} />
+              <FragranceCardHome key={product.id} product={product} />
             ))}
           </div>
 
@@ -118,7 +118,7 @@ export default async function HomePage() {
           )}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
             {productsUnisex?.map((product) => {
-              return <ProductCardHome key={product.id} product={product} />;
+              return <FragranceCardHome key={product.id} product={product} />;
             })}
           </div>
         </section>
@@ -198,7 +198,7 @@ export default async function HomePage() {
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
               {productsNewCollection?.map((product) => (
-                <ProductCardHome key={product.id} product={product} />
+                <FragranceCardHome key={product.id} product={product} />
               ))}
             </div>
           </section>
@@ -219,7 +219,7 @@ export default async function HomePage() {
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
               {productsBestSeller?.map((product) => (
-                <ProductCardHome key={product.id} product={product} />
+                <FragranceCardHome key={product.id} product={product} />
               ))}
             </div>
           </section>

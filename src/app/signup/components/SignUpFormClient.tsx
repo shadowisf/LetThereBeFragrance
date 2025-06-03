@@ -10,7 +10,7 @@ import SuccessMessage from "@/src/components/layout/SuccessMessage";
 import ErrorMessage from "@/src/components/layout/ErrorMessage";
 import { signUp } from "@/src/utils/general/authServer";
 
-export default function SignUpForm() {
+export default function SignUpFormClient() {
   const [isPending, startTransition] = useTransition();
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");

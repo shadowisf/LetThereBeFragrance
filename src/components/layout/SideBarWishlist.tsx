@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import ProductCardWishlist from "../cards/ProductCardWishlist";
+import FragranceCardWishlist from "../cards/FragranceCardWishlist";
 import { useWishlist } from "@/src/context/WishlistContext";
 
 type SideBarWishlistProps = {
@@ -32,8 +32,8 @@ export default function SideBarWishlist({
         </div>
 
         <div className="space-y-8">
-          {wishlist.map((product: any) => (
-            <ProductCardWishlist key={product.id} product={product} />
+          {wishlist.map((item, index) => (
+            <FragranceCardWishlist key={index} wishlist={item} />
           ))}
         </div>
       </div>

@@ -3,26 +3,30 @@
 import FilledButton from "@/src/components/ui/FilledButton";
 import { useState } from "react";
 import { Heart, Minus, Plus } from "lucide-react";
-import { useAuth } from "@/src/context/AuthContext";
 import { useWishlist } from "@/src/context/WishlistContext";
-import { addToBag } from "@/src/utils/general/bag";
-import ErrorMessage from "@/src/components/layout/ErrorMessage";
+import { useBag } from "@/src/context/BagContext";
 
-type ProductMainClientProps = {
+type FragranceCardClientProps = {
   product: any;
 };
 
-export default function ProductMainClient({ product }: ProductMainClientProps) {
-  const { session } = useAuth();
-  const { wishlist, add, remove } = useWishlist();
-
-  const [error, setError] = useState("");
+export default function FragranceCardClient({
+  product,
+}: FragranceCardClientProps) {
+  const {
+    wishlist,
+    add: addToWishlist,
+    remove: removeFromWishlist,
+  } = useWishlist();
+  const { add: addToBag } = useBag();
 
   const [quantity, setQuantity] = useState(1);
   const [selectedSize, setSelectedSize] = useState(0);
 
   const sizes = [50, 80, 100];
-  const isInWishlist = wishlist.some((item: any) => item.id === product.id);
+  const isInWishlist = wishlist.some(
+    (item: any) => item.product_id === product.id
+  );
 
   function incrementQuantity() {
     setQuantity((q) => q + 1);
@@ -30,24 +34,6 @@ export default function ProductMainClient({ product }: ProductMainClientProps) {
 
   function decrementQuantity() {
     setQuantity((q) => (q > 1 ? q - 1 : 1));
-  }
-
-  async function handleAddToBag() {
-    if (!session?.user) {
-      alert("Please sign in to add fragrances to your bag.");
-      return;
-    }
-
-    const { error } = await addToBag(
-      session.user,
-      product,
-      quantity,
-      selectedSize
-    );
-
-    if (error) {
-      setError(error);
-    }
   }
 
   return (
@@ -62,7 +48,11 @@ export default function ProductMainClient({ product }: ProductMainClientProps) {
           }}
         >
           <Heart
-            onClick={isInWishlist ? () => remove(product) : () => add(product)}
+            onClick={
+              isInWishlist
+                ? () => removeFromWishlist(product)
+                : () => addToWishlist(product)
+            }
             size={24}
             className="text-black cursor-pointer"
             fill={isInWishlist ? "black" : "none"}
@@ -128,10 +118,11 @@ export default function ProductMainClient({ product }: ProductMainClientProps) {
             </div>
           </div>
 
-          {error && <ErrorMessage>{error}</ErrorMessage>}
-
           <div className="flex items-center gap-8">
-            <FilledButton size="xl" onClick={handleAddToBag}>
+            <FilledButton
+              size="xl"
+              onClick={() => addToBag(product, quantity, selectedSize)}
+            >
               Add To Bag
             </FilledButton>
 

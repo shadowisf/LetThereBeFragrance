@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import ErrorMessage from "@/src/components/layout/ErrorMessage";
 import { signIn } from "@/src/utils/general/authClient";
 
-export default function SignInForm() {
+export default function SignInFormClient() {
   const router = useRouter();
 
   const [error, setError] = useState("");

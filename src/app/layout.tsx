@@ -7,6 +7,8 @@ import { AuthProvider } from "../context/AuthContext";
 import WishlistProvider from "../context/WishlistContext";
 import { readSelfSession } from "../utils/general/authServer";
 import { readUserWishlist } from "../utils/general/wishlist";
+import { readUserBag } from "../utils/general/bag";
+import { BagProvider } from "../context/BagContext";
 
 export const luxuriousRoman = Luxurious_Roman({
   subsets: ["latin"],
@@ -30,15 +32,17 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  let productsInWishlist: any[] = [];
+  let wishlist: any[] = [];
+  let bag: any[] = [];
 
   const { data: session } = await readSelfSession();
 
   if (session?.session) {
-    const { data } = await readUserWishlist(session.session.user);
-    productsInWishlist = data ?? [];
+    const { data: wishlistData } = await readUserWishlist(session.session.user);
+    wishlist = wishlistData ?? [];
 
-    console.log(data);
+    const { data: bagData } = await readUserBag(session.session.user);
+    bag = bagData ?? [];
   }
 
   return (
@@ -47,10 +51,12 @@ export default async function RootLayout({
         className={`${quicksand.variable} ${luxuriousRoman.variable} antialiased`}
       >
         <AuthProvider initialSession={session?.session}>
-          <WishlistProvider initialWishlist={productsInWishlist}>
-            <NavBar />
-            {children}
-            <Footer />
+          <WishlistProvider initialWishlist={wishlist}>
+            <BagProvider initialBag={bag}>
+              <NavBar />
+              {children}
+              <Footer />
+            </BagProvider>
           </WishlistProvider>
         </AuthProvider>
       </body>

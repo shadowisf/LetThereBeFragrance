@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export default function ProductReviewPolicyClient() {
+export default function FragranceReviewPolicyClient() {
   const [activeTab, setActiveTab] = useState<"reviews" | "policy">("reviews");
 
   return (

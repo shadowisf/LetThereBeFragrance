@@ -1,19 +1,19 @@
 "use client";
 
-import { useAuth } from "@/src/context/AuthContext";
 import { useWishlist } from "@/src/context/WishlistContext";
 import { Heart } from "lucide-react";
 import Link from "next/link";
 
-type ProductCardHomeProps = {
+type FragranceCardHomeProps = {
   product: any;
 };
 
-export default function ProductCardHome({ product }: ProductCardHomeProps) {
-  const { session } = useAuth();
+export default function FragranceCardHome({ product }: FragranceCardHomeProps) {
   const { wishlist, add, remove } = useWishlist();
 
-  const isInWishlist = wishlist.some((item: any) => item.id === product.id);
+  const isInWishlist = wishlist.some(
+    (item: any) => item.product_id === product.id
+  );
 
   return (
     <Link

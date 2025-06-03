@@ -4,15 +4,17 @@ import { Minus, Plus, Trash } from "lucide-react";
 import { useState } from "react";
 import FilledButton from "../ui/FilledButton";
 import { useWishlist } from "@/src/context/WishlistContext";
+import { useBag } from "@/src/context/BagContext";
 
-type ProductCardWishlistProps = {
-  product: any;
+type FragranceCardWishlistProps = {
+  wishlist: any;
 };
 
-export default function ProductCardWishlist({
-  product,
-}: ProductCardWishlistProps) {
+export default function FragranceCardWishlist({
+  wishlist,
+}: FragranceCardWishlistProps) {
   const { remove } = useWishlist();
+  const { add } = useBag();
 
   const [quantity, setQuantity] = useState(1);
   const [selectedSize, setSelectedSize] = useState(0);
@@ -27,8 +29,6 @@ export default function ProductCardWishlist({
     setQuantity((q) => (q > 1 ? q - 1 : 1));
   }
 
-  function handleAddToBag() {}
-
   return (
     <section className="flex gap-4 items-start w-full">
       <div className="flex flex-col items-center space-y-2">
@@ -36,7 +36,7 @@ export default function ProductCardWishlist({
           className="w-32 h-32 bg-cover bg-center border flex justify-end items-start p-2 shrink-0"
           style={{
             backgroundImage: `url(${
-              product.image ? product.image : "/perfume_default.png"
+              wishlist.product.image || "/perfume_default.png"
             })`,
           }}
         ></div>
@@ -60,7 +60,7 @@ export default function ProductCardWishlist({
             </button>
           </div>
           <button
-            onClick={() => remove(product)}
+            onClick={() => remove(wishlist.product)}
             className="border p-1 hover:shadow-lg hover:scale-105 transition-hover duration-300"
           >
             <Trash size={16} />
@@ -70,9 +70,9 @@ export default function ProductCardWishlist({
 
       <div className="flex flex-col gap-2 w-full">
         <div className="md:flex justify-between items-center w-full">
-          <p className="text-xl font-semibold">{product.name}</p>
+          <p className="text-xl font-semibold">{wishlist.product.name}</p>
           <p className="text-gray-700 text-sm whitespace-nowrap">
-            AED {product.price}
+            AED {wishlist.product.price}
           </p>
         </div>
 
@@ -95,7 +95,10 @@ export default function ProductCardWishlist({
           </div>
         </div>
 
-        <FilledButton onClick={handleAddToBag} size="sm">
+        <FilledButton
+          onClick={() => add(wishlist.product, quantity, selectedSize)}
+          size="sm"
+        >
           Add To Bag
         </FilledButton>
       </div>

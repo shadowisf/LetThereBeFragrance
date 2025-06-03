@@ -1,5 +1,5 @@
 import Link from "next/link";
-import SignInForm from "./components/SignInFormClient";
+import SignInFormClient from "./components/SignInFormClient";
 
 export default function SignInPage() {
   return (
@@ -12,7 +12,7 @@ export default function SignInPage() {
           your past orders anytime, all in one place.
         </p>
 
-        <SignInForm />
+        <SignInFormClient />
 
         <p className="text-sm text-center text-gray-500">
           Don't have an account?{" "}

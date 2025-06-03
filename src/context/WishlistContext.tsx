@@ -5,7 +5,7 @@ import { useAuth } from "./AuthContext";
 import { addToWishlist, removeFromWishlist } from "../utils/general/wishlist";
 
 interface WishlistContextType {
-  wishlist: number[];
+  wishlist: any[];
   add: (id: number) => Promise<void>;
   remove: (id: number) => Promise<void>;
 }
@@ -25,7 +25,9 @@ export default function WishlistProvider({
 }) {
   const { session } = useAuth();
 
-  const [wishlist, setWishlist] = useState<any[]>(initialWishlist || []);
+  const [wishlist, setWishlist] = useState<any[]>(initialWishlist);
+
+  console.log(wishlist);
 
   async function add(product: any) {
     if (!session?.user) {
@@ -33,16 +35,16 @@ export default function WishlistProvider({
       return;
     }
 
-    const { error } = await addToWishlist(session.user, product);
+    const { data, error } = await addToWishlist(session.user, product);
     if (error) {
       console.error(error);
       return;
     }
 
     setWishlist((prev) => {
-      const alreadyExists = prev.some((item) => item.id === product.id);
+      const alreadyExists = prev.some((item) => item.product.id === product.id);
       if (alreadyExists) return prev;
-      return [...prev, product];
+      return [...prev, data];
     });
   }
 
@@ -58,7 +60,9 @@ export default function WishlistProvider({
       return;
     }
 
-    setWishlist((prev) => prev.filter((item) => item.id !== product.id));
+    setWishlist((prev) =>
+      prev.filter((item) => item.product.id !== product.id)
+    );
   }
 
   return (

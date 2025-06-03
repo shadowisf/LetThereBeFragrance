@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import ProductCardHome from "../../../components/cards/ProductCard";
+import FragranceCardHome from "../../../components/cards/FragranceCard";
 import { useSearchParams, useRouter } from "next/navigation";
 
 type CatalogueClientProps = {
@@ -170,7 +170,7 @@ export default function CatalogueClient({ data }: CatalogueClientProps) {
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
         {filtered?.map((product) => {
-          return <ProductCardHome key={product.id} product={product} />;
+          return <FragranceCardHome key={product.id} product={product} />;
         })}
       </div>
     </>

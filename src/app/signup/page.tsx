@@ -1,5 +1,5 @@
 import Link from "next/link";
-import SignUpForm from "./components/SignUpFormClient";
+import SignUpFormClient from "./components/SignUpFormClient";
 
 export default function SignUpPage() {
   return (
@@ -11,7 +11,7 @@ export default function SignUpPage() {
           Join Let There Be Fragrance and never miss an update!
         </p>
 
-        <SignUpForm />
+        <SignUpFormClient />
 
         <p className="text-sm text-center text-gray-500">
           Already have an account?{" "}

@@ -1,6 +1,6 @@
-import ProductCardHome from "@/src/components/cards/ProductCard";
-import ProductReviewPolicyClient from "./components/ProductReviewPolicyClient";
-import ProductMainClient from "./components/ProductCardClient";
+import FragranceCardHome from "@/src/components/cards/FragranceCard";
+import FragranceReviewPolicyClient from "./components/FragranceReviewPolicyClient";
+import FragranceCardClient from "./components/FragranceCardClient";
 import ErrorMessage from "@/src/components/layout/ErrorMessage";
 import {
   readOneFragrance,
@@ -26,11 +26,11 @@ export default async function ProductPage({
       ) : (
         <>
           <section className=" px-6 md:px-16 lg:px-48 space-y-8">
-            <ProductMainClient product={product} />
+            <FragranceCardClient product={product} />
           </section>
 
           <section className="px-6 md:px-16 lg:px-48 space-y-8">
-            <ProductReviewPolicyClient />
+            <FragranceReviewPolicyClient />
           </section>
 
           {suggestedError ? (
@@ -51,7 +51,7 @@ export default async function ProductPage({
 
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
                     {suggested?.map((product) => (
-                      <ProductCardHome key={product.id} product={product} />
+                      <FragranceCardHome key={product.id} product={product} />
                     ))}
                   </div>
                 </section>

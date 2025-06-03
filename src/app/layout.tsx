@@ -39,7 +39,7 @@ export default async function RootLayout({
       <body
         className={`${quicksand.variable} ${luxuriousRoman.variable} antialiased`}
       >
-        <AuthProvider initialSession={session?.session}>
+        <AuthProvider>
           <WishlistProvider>
             <BagProvider>
               <NavBar />

@@ -48,6 +48,7 @@ export default function SignUpFormClient() {
           placeholder="Full Name"
           className="border-b py-2 focus:outline-none"
           required
+          autoComplete="off"
         />
 
         <input
@@ -57,6 +58,7 @@ export default function SignUpFormClient() {
           className="border-b py-2 focus:outline-none"
           title="Please enter a valid email address"
           required
+          autoComplete="off"
         />
 
         <input
@@ -67,6 +69,7 @@ export default function SignUpFormClient() {
           pattern="^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$"
           title="Password must be at least 8 characters long, include one uppercase letter, one number, and one special character."
           required
+          autoComplete="off"
         />
 
         <PhoneInput
@@ -77,6 +80,7 @@ export default function SignUpFormClient() {
           onChange={setPhone}
           className="border-b py-2 focus:outline-none"
           required
+          autoComplete="off"
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -87,6 +91,7 @@ export default function SignUpFormClient() {
             className="border-b py-2 focus:outline-none appearance-none"
             defaultOptionLabel="Country"
             required
+            autoComplete="off"
           />
 
           <RegionDropdown
@@ -99,6 +104,7 @@ export default function SignUpFormClient() {
             blankOptionLabel="Region"
             defaultOptionLabel="Region"
             required
+            autoComplete="off"
           />
 
           <input
@@ -107,6 +113,7 @@ export default function SignUpFormClient() {
             placeholder="Address"
             className="border-b py-2 focus:outline-none col-span-1 md:col-span-2"
             required
+            autoComplete="off"
           />
         </div>
 

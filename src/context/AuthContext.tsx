@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { Session } from "@supabase/supabase-js";
 import { createClient } from "@/src/utils/supabase/client";
 import { redirect } from "next/navigation";
+import { readSelfSession } from "../utils/general/authServer";
 
 interface AuthContextType {
   session: Session | null;
@@ -27,13 +28,16 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const loadSession = async () => {
-      const {
-        data: { session: currentSession },
-      } = await supabase.auth.getSession();
-      setSession(currentSession);
-      setLoading(false);
-    };
+    async function loadSession() {
+      const { data, error } = await readSelfSession();
+
+      if (data?.session) {
+        setSession(data?.session);
+        setLoading(false);
+      } else if (error) {
+        return;
+      }
+    }
 
     loadSession();
 

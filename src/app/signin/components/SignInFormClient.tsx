@@ -29,6 +29,7 @@ export default function SignInFormClient() {
         className="border-b w-full py-2 focus:outline-none focus:ring-0"
         placeholder="E-mail"
         required
+        autoComplete="email"
       />
       <input
         type="password"
@@ -36,6 +37,7 @@ export default function SignInFormClient() {
         className="border-b w-full py-2 focus:outline-none focus:ring-0"
         placeholder="Password"
         required
+        autoComplete="current-password"
       />
 
       {error && <ErrorMessage>{error}</ErrorMessage>}

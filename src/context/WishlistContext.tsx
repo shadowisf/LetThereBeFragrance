@@ -1,8 +1,18 @@
 "use client";
 
-import { createContext, useContext, useState, ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  ReactNode,
+  useEffect,
+} from "react";
 import { useAuth } from "./AuthContext";
-import { addToWishlist, removeFromWishlist } from "../utils/general/wishlist";
+import {
+  addToWishlist,
+  readUserWishlist,
+  removeFromWishlist,
+} from "../utils/general/wishlist";
 
 interface WishlistContextType {
   wishlist: any[];
@@ -18,16 +28,27 @@ const WishlistContext = createContext<WishlistContextType>({
 
 export default function WishlistProvider({
   children,
-  initialWishlist,
 }: {
   children: ReactNode;
-  initialWishlist: any[];
 }) {
   const { session } = useAuth();
 
-  const [wishlist, setWishlist] = useState<any[]>(initialWishlist);
+  const [wishlist, setWishlist] = useState<any[]>([]);
 
-  console.log(wishlist);
+  useEffect(() => {
+    async function loadWishlist() {
+      if (session?.user) {
+        const { data, error } = await readUserWishlist(session.user);
+        if (!error) {
+          setWishlist(data || []);
+        }
+      } else {
+        setWishlist([]);
+      }
+    }
+
+    loadWishlist();
+  }, [session?.user]);
 
   async function add(product: any) {
     if (!session?.user) {

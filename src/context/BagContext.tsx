@@ -1,8 +1,14 @@
 "use client";
 
-import { createContext, useContext, useState, ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  ReactNode,
+  useEffect,
+} from "react";
 import { useAuth } from "./AuthContext";
-import { addToBag, removeFromBag } from "../utils/general/bag";
+import { addToBag, readUserBag, removeFromBag } from "../utils/general/bag";
 
 interface BagContextType {
   bag: any[];
@@ -16,16 +22,25 @@ const BagContext = createContext<BagContextType>({
   remove: async () => {},
 });
 
-export function BagProvider({
-  children,
-  initialBag = [],
-}: {
-  children: ReactNode;
-  initialBag: any[];
-}) {
+export function BagProvider({ children }: { children: ReactNode }) {
   const { session } = useAuth();
 
-  const [bag, setBag] = useState<any[]>(initialBag);
+  const [bag, setBag] = useState<any[]>([]);
+
+  useEffect(() => {
+    async function loadWishlist() {
+      if (session?.user) {
+        const { data, error } = await readUserBag(session.user);
+        if (!error) {
+          setBag(data || []);
+        }
+      } else {
+        setBag([]);
+      }
+    }
+
+    loadWishlist();
+  }, [session?.user]);
 
   async function add(product: any, quantity: number, size: number) {
     if (!session?.user) {

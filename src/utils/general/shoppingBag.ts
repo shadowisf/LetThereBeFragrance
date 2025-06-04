@@ -2,7 +2,7 @@
 
 import { createClient } from "../supabase/server";
 
-export async function readUserBag(user: any) {
+export async function readUserShoppingBag(user: any) {
   const supabase = await createClient();
 
   try {
@@ -12,10 +12,11 @@ export async function readUserBag(user: any) {
       .eq("user_id", user.id);
 
     if (error) {
-      console.error(error);
+      console.error(error.message);
       throw new Error("There was a problem retrieving your bag.");
     }
 
+    console.log(`User ${user.id} bag loaded.`);
     return {
       data,
       error: null,
@@ -29,7 +30,7 @@ export async function readUserBag(user: any) {
   }
 }
 
-export async function addToBag(
+export async function addToShoppingBag(
   user: any,
   product: any,
   quantity: number,
@@ -55,12 +56,13 @@ export async function addToBag(
       .single();
 
     if (error) {
-      console.error(error);
+      console.error(error.message);
       throw new Error("There was a problem adding the fragrance to your bag.");
     }
 
+    console.log(`${data.product_id} added to bag of ${data.user_id}.`);
     return {
-      data: data,
+      data,
       error: null,
     };
   } catch (error) {
@@ -72,27 +74,26 @@ export async function addToBag(
   }
 }
 
-export async function removeFromBag(bag: any) {
+export async function removeFromShoppingBag(bag: any) {
   const supabase = await createClient();
 
   try {
     const { error } = await supabase.from("bag").delete().eq("id", bag.id);
 
     if (error) {
-      console.error(error);
+      console.error(error.message);
       throw new Error(
         "There was a problem removing the fragrance from your bag."
       );
     }
 
+    console.log(`${bag.product_id} removed from bag of ${bag.user_id}.`);
     return {
-      data: "Fragrance removed from your bag.",
       error: null,
     };
   } catch (error) {
     console.error(error);
     return {
-      data: null,
       error: (error as Error).message,
     };
   }

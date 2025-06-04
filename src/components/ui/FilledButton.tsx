@@ -24,7 +24,7 @@ export default function FilledButton({
   const commonProps = {
     whileHover: { scale: 1.05, boxShadow: "0px 4px 14px rgba(0, 0, 0, 0.25)" },
     transition: { type: "spring", stiffness: 300, damping: 20 },
-    className: `btn-wide inline-block py-2.5 px-6 text-${size} font-semibold !text-white bg-black border border-black text-center`,
+    className: `px-8 py-4 text-${size} !text-white bg-black border border-black text-center`,
   };
 
   return href ? (

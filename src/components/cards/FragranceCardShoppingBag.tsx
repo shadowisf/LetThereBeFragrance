@@ -1,12 +1,14 @@
-import { useBag } from "@/src/context/BagContext";
+import { useShoppingBag } from "@/src/context/ShoppingBagContext";
 import { Trash } from "lucide-react";
 
-type FragranceCardBagProps = {
+type FragranceCardShoppingBagProps = {
   bag: any;
 };
 
-export default function FragranceCardBag({ bag }: FragranceCardBagProps) {
-  const { remove } = useBag();
+export default function FragranceShoppingCardBag({
+  bag,
+}: FragranceCardShoppingBagProps) {
+  const { remove } = useShoppingBag();
 
   return (
     <section className="flex gap-4 items-start w-full">

@@ -4,12 +4,14 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { Session } from "@supabase/supabase-js";
 import { createClient } from "@/src/utils/supabase/client";
 import { redirect } from "next/navigation";
+import { readSelfSession } from "../utils/general/authServer";
+import { toast } from "sonner";
 
-interface AuthContextType {
+type AuthContextType = {
   session: Session | null;
   loading: boolean;
   signOut: () => Promise<void>;
-}
+};
 
 const AuthContext = createContext<AuthContextType>({
   session: null,
@@ -19,46 +21,43 @@ const AuthContext = createContext<AuthContextType>({
 
 interface AuthProviderProps {
   children: React.ReactNode;
-  initialSession?: Session | null;
 }
 
-export function AuthProvider({
-  children,
-  initialSession = null,
-}: AuthProviderProps) {
+export function AuthProvider({ children }: AuthProviderProps) {
   const supabase = createClient();
-  const [session, setSession] = useState<Session | null>(initialSession);
-  const [loading, setLoading] = useState(initialSession === null);
+
+  const [session, setSession] = useState<Session | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!initialSession) {
-      const getInitialSession = async () => {
-        const {
-          data: { session },
-        } = await supabase.auth.getSession();
-        setSession(session);
-        setLoading(false);
-      };
+    async function loadSession() {
+      const { data, error } = await readSelfSession();
 
-      getInitialSession();
-    } else {
-      setLoading(false);
+      if (data?.session) {
+        setSession(data?.session);
+        setLoading(false);
+      } else if (error) {
+        return;
+      }
     }
+
+    loadSession();
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSession(session);
+    } = supabase.auth.onAuthStateChange((_event, newSession) => {
+      setSession(newSession);
     });
 
     return () => {
       subscription.unsubscribe();
     };
-  }, [supabase, initialSession]);
+  }, []);
 
   async function signOut() {
     await supabase.auth.signOut();
     setSession(null);
+    toast.success("Signed out successfully.");
     redirect("/");
   }
 

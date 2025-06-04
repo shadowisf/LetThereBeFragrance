@@ -6,14 +6,11 @@ import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 import { CountryDropdown, RegionDropdown } from "react-country-region-selector";
 import { E164Number } from "libphonenumber-js";
-import SuccessMessage from "@/src/components/layout/SuccessMessage";
-import ErrorMessage from "@/src/components/layout/ErrorMessage";
 import { signUp } from "@/src/utils/general/authServer";
+import { toast } from "sonner";
 
 export default function SignUpFormClient() {
   const [isPending, startTransition] = useTransition();
-  const [success, setSuccess] = useState("");
-  const [error, setError] = useState("");
 
   const [phone, setPhone] = useState<E164Number | undefined>(undefined);
   const [country, setCountry] = useState("");
@@ -21,13 +18,14 @@ export default function SignUpFormClient() {
 
   async function handleConfirm(formData: FormData) {
     startTransition(async () => {
-      const { data, error } = await signUp(formData);
+      const { error } = await signUp(formData);
 
-      if (data) {
-        setSuccess(data);
-      } else if (error) {
-        setError(error);
+      if (error) {
+        toast.error(error);
+        return;
       }
+
+      toast.success("Signed up successfully.");
 
       setPhone(undefined);
       setCountry("");
@@ -40,14 +38,13 @@ export default function SignUpFormClient() {
       {/* insert loader here */}
 
       <form className="flex flex-col gap-8" action={handleConfirm}>
-        {error && <ErrorMessage>{error}</ErrorMessage>}
-
         <input
           type="text"
           name="fullName"
           placeholder="Full Name"
           className="border-b py-2 focus:outline-none"
           required
+          autoComplete="off"
         />
 
         <input
@@ -57,6 +54,7 @@ export default function SignUpFormClient() {
           className="border-b py-2 focus:outline-none"
           title="Please enter a valid email address"
           required
+          autoComplete="off"
         />
 
         <input
@@ -67,6 +65,7 @@ export default function SignUpFormClient() {
           pattern="^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$"
           title="Password must be at least 8 characters long, include one uppercase letter, one number, and one special character."
           required
+          autoComplete="off"
         />
 
         <PhoneInput
@@ -77,6 +76,7 @@ export default function SignUpFormClient() {
           onChange={setPhone}
           className="border-b py-2 focus:outline-none"
           required
+          autoComplete="off"
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -87,6 +87,7 @@ export default function SignUpFormClient() {
             className="border-b py-2 focus:outline-none appearance-none"
             defaultOptionLabel="Country"
             required
+            autoComplete="off"
           />
 
           <RegionDropdown
@@ -99,6 +100,7 @@ export default function SignUpFormClient() {
             blankOptionLabel="Region"
             defaultOptionLabel="Region"
             required
+            autoComplete="off"
           />
 
           <input
@@ -107,11 +109,9 @@ export default function SignUpFormClient() {
             placeholder="Address"
             className="border-b py-2 focus:outline-none col-span-1 md:col-span-2"
             required
+            autoComplete="off"
           />
         </div>
-
-        {error && <ErrorMessage>{error}</ErrorMessage>}
-        {success && <SuccessMessage>{success}</SuccessMessage>}
 
         <FilledButton size="lg" type="submit">
           Sign Up

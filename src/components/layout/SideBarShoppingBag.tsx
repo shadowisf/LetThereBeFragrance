@@ -1,18 +1,20 @@
-import { X } from "lucide-react";
+import { ShoppingBasket, X } from "lucide-react";
 import FilledButton from "../ui/FilledButton";
-import FragranceCardBag from "../cards/FragranceCardBag";
-import { useBag } from "@/src/context/BagContext";
+import FragranceShoppingCardBag from "../cards/FragranceCardShoppingBag";
+import { useShoppingBag } from "@/src/context/ShoppingBagContext";
+import { useRouter } from "next/navigation";
 
-type SideBarBagProps = {
-  isCartOpen: boolean;
+type SideBarShoppingBagProps = {
+  isShoppingBagOpen: boolean;
   closePanels: () => void;
 };
 
-export default function SideBarBag({
-  isCartOpen,
+export default function SideBarShoppingBag({
+  isShoppingBagOpen,
   closePanels,
-}: SideBarBagProps) {
-  const { bag } = useBag();
+}: SideBarShoppingBagProps) {
+  const { shoppingBag: bag } = useShoppingBag();
+  const router = useRouter();
 
   const subtotal = bag.reduce((total, item) => {
     return total + item.product.price * item.quantity;
@@ -24,7 +26,7 @@ export default function SideBarBag({
   return (
     <div
       className={`fixed top-0 bottom-0 right-0 w-full lg:w-224 bg-white backdrop-blur-md transform overflow-y-auto ${
-        isCartOpen ? "translate-x-0" : "translate-x-full"
+        isShoppingBagOpen ? "translate-x-0" : "translate-x-full"
       } transition-transform duration-600 z-100 overflow-hidden`}
     >
       <div className="flex justify-end p-4">
@@ -41,9 +43,40 @@ export default function SideBarBag({
           </div>
 
           <div className="space-y-8">
-            {bag.map((item, index) => (
-              <FragranceCardBag key={index} bag={item} />
-            ))}
+            {bag && bag.length > 0 ? (
+              bag.map((item, index) => (
+                <FragranceShoppingCardBag key={index} bag={item} />
+              ))
+            ) : (
+              <div className="space-y-16">
+                <div className="space-y-4 grid place-items-center">
+                  <ShoppingBasket
+                    size={172}
+                    fill="white"
+                    color="white"
+                    className="bg-black p-8 rounded-full"
+                  />
+
+                  <p className="text-center">Your shopping bag is empty</p>
+                </div>
+
+                <div className="space-y-4 grid place-items-center">
+                  <p className="text-center">
+                    Sniff out your favorite fragrances, and add them here!
+                  </p>
+
+                  <FilledButton
+                    size={"lg"}
+                    onClick={() => {
+                      closePanels();
+                      router.push("/catalogue");
+                    }}
+                  >
+                    Shop Now
+                  </FilledButton>
+                </div>
+              </div>
+            )}
           </div>
         </div>
 

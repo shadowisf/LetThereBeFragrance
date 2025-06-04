@@ -5,10 +5,8 @@ import Footer from "../components/layout/Footer";
 import NavBar from "../components/layout/NavBar";
 import { AuthProvider } from "../context/AuthContext";
 import WishlistProvider from "../context/WishlistContext";
-import { readSelfSession } from "../utils/general/authServer";
-import { readUserWishlist } from "../utils/general/wishlist";
-import { readUserBag } from "../utils/general/bag";
-import { BagProvider } from "../context/BagContext";
+import { ShoppingBagProvider } from "../context/ShoppingBagContext";
+import { Toaster } from "sonner";
 
 export const luxuriousRoman = Luxurious_Roman({
   subsets: ["latin"],
@@ -32,31 +30,29 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  let wishlist: any[] = [];
-  let bag: any[] = [];
-
-  const { data: session } = await readSelfSession();
-
-  if (session?.session) {
-    const { data: wishlistData } = await readUserWishlist(session.session.user);
-    wishlist = wishlistData ?? [];
-
-    const { data: bagData } = await readUserBag(session.session.user);
-    bag = bagData ?? [];
-  }
-
   return (
     <html lang="en">
       <body
         className={`${quicksand.variable} ${luxuriousRoman.variable} antialiased`}
       >
-        <AuthProvider initialSession={session?.session}>
-          <WishlistProvider initialWishlist={wishlist}>
-            <BagProvider initialBag={bag}>
+        <AuthProvider>
+          <WishlistProvider>
+            <ShoppingBagProvider>
               <NavBar />
+              <Toaster
+                position="bottom-right"
+                theme="system"
+                toastOptions={{
+                  style: {
+                    borderRadius: "0px",
+                    padding: "16px",
+                    color: "white",
+                  },
+                }}
+              />
               {children}
               <Footer />
-            </BagProvider>
+            </ShoppingBagProvider>
           </WishlistProvider>
         </AuthProvider>
       </body>

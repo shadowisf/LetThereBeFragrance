@@ -14,11 +14,11 @@ import {
   removeFromWishlist,
 } from "../utils/general/wishlist";
 
-interface WishlistContextType {
+type WishlistContextType = {
   wishlist: any[];
   add: (id: number) => Promise<void>;
   remove: (id: number) => Promise<void>;
-}
+};
 
 const WishlistContext = createContext<WishlistContextType>({
   wishlist: [],
@@ -37,13 +37,14 @@ export default function WishlistProvider({
 
   useEffect(() => {
     async function loadWishlist() {
-      if (session?.user) {
-        const { data, error } = await readUserWishlist(session.user);
-        if (!error) {
-          setWishlist(data || []);
-        }
-      } else {
+      if (!session?.user) {
         setWishlist([]);
+        return;
+      }
+
+      const { data, error } = await readUserWishlist(session.user);
+      if (!error) {
+        setWishlist(data || []);
       }
     }
 

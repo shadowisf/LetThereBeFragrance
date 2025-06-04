@@ -6,11 +6,11 @@ import { createClient } from "@/src/utils/supabase/client";
 import { redirect } from "next/navigation";
 import { readSelfSession } from "../utils/general/authServer";
 
-interface AuthContextType {
+type AuthContextType = {
   session: Session | null;
   loading: boolean;
   signOut: () => Promise<void>;
-}
+};
 
 const AuthContext = createContext<AuthContextType>({
   session: null,
@@ -24,6 +24,7 @@ interface AuthProviderProps {
 
 export function AuthProvider({ children }: AuthProviderProps) {
   const supabase = createClient();
+
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
 

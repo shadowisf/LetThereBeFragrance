@@ -10,11 +10,11 @@ import {
 import { useAuth } from "./AuthContext";
 import { addToBag, readUserBag, removeFromBag } from "../utils/general/bag";
 
-interface BagContextType {
+type BagContextType = {
   bag: any[];
   add: (product: any, quantity: number, size: number) => Promise<void>;
   remove: (bag: any) => Promise<void>;
-}
+};
 
 const BagContext = createContext<BagContextType>({
   bag: [],
@@ -28,18 +28,19 @@ export function BagProvider({ children }: { children: ReactNode }) {
   const [bag, setBag] = useState<any[]>([]);
 
   useEffect(() => {
-    async function loadWishlist() {
-      if (session?.user) {
-        const { data, error } = await readUserBag(session.user);
-        if (!error) {
-          setBag(data || []);
-        }
-      } else {
+    async function loadBag() {
+      if (!session?.user) {
         setBag([]);
+        return;
+      }
+
+      const { data, error } = await readUserBag(session.user);
+      if (!error) {
+        setBag(data || []);
       }
     }
 
-    loadWishlist();
+    loadBag();
   }, [session?.user]);
 
   async function add(product: any, quantity: number, size: number) {

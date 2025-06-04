@@ -6,22 +6,22 @@ import Image from "next/image";
 import { Menu, Search, Heart, ShoppingBag, User } from "lucide-react";
 import SideBarWishlist from "./SideBarWishlist";
 import SideBarNav from "./SideBarNav";
-import CartSideBar from "./SideBarBag";
 import { useAuth } from "@/src/context/AuthContext";
+import SideBarShoppingBag from "./SideBarShoppingBag";
 
 export default function NavBar() {
   const { session } = useAuth();
 
   const [isNavSideBarOpen, setNavSideBarOpen] = useState(false);
-  const [isWishListOpen, setWishlistOpen] = useState(false);
+  const [isWishlistOpen, setWishlistOpen] = useState(false);
   const [isCatalogueOpen, setCatalogueOpen] = useState(false);
-  const [isCartOpen, setCartOpen] = useState(false);
+  const [isShoppingBagOpen, setShoppingBagOpen] = useState(false);
 
   function closePanels() {
     setNavSideBarOpen(false);
     setWishlistOpen(false);
     setCatalogueOpen(false);
-    setCartOpen(false);
+    setShoppingBagOpen(false);
   }
 
   return (
@@ -89,7 +89,7 @@ export default function NavBar() {
           <button
             onClick={() => {
               closePanels();
-              setCartOpen(true);
+              setShoppingBagOpen(true);
             }}
             className="text-black flex items-center"
           >
@@ -102,7 +102,7 @@ export default function NavBar() {
         </Link>
       </div>
 
-      {(isNavSideBarOpen || isWishListOpen || isCartOpen) && (
+      {(isNavSideBarOpen || isWishlistOpen || isShoppingBagOpen) && (
         <div
           className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40"
           onClick={closePanels}
@@ -118,13 +118,16 @@ export default function NavBar() {
 
       {session && (
         <SideBarWishlist
-          isWishListOpen={isWishListOpen}
+          isWishlistOpen={isWishlistOpen}
           closePanels={closePanels}
         />
       )}
 
       {session && (
-        <CartSideBar isCartOpen={isCartOpen} closePanels={closePanels} />
+        <SideBarShoppingBag
+          isShoppingBagOpen={isShoppingBagOpen}
+          closePanels={closePanels}
+        />
       )}
     </nav>
   );

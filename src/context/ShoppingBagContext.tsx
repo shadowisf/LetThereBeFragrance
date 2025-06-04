@@ -57,6 +57,12 @@ export function ShoppingBagProvider({ children }: { children: ReactNode }) {
       return;
     }
 
+
+    if (!size) {
+      toast("⚠️ Please select a size.");
+      return;
+    }
+
     const { data, error } = await addToShoppingBag(
       session.user,
       product,

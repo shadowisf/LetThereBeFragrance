@@ -5,10 +5,8 @@ import Footer from "../components/layout/Footer";
 import NavBar from "../components/layout/NavBar";
 import { AuthProvider } from "../context/AuthContext";
 import WishlistProvider from "../context/WishlistContext";
-import { readSelfSession } from "../utils/general/authServer";
-import { readUserWishlist } from "../utils/general/wishlist";
-import { readUserBag } from "../utils/general/bag";
-import { BagProvider } from "../context/BagContext";
+import { ShoppingBagProvider } from "../context/ShoppingBagContext";
+import { Toaster } from "sonner";
 
 export const luxuriousRoman = Luxurious_Roman({
   subsets: ["latin"],
@@ -32,8 +30,6 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const { data: session } = await readSelfSession();
-
   return (
     <html lang="en">
       <body
@@ -41,11 +37,22 @@ export default async function RootLayout({
       >
         <AuthProvider>
           <WishlistProvider>
-            <BagProvider>
+            <ShoppingBagProvider>
               <NavBar />
+              <Toaster
+                position="bottom-right"
+                theme="system"
+                toastOptions={{
+                  style: {
+                    borderRadius: "0px",
+                    padding: "16px",
+                    color: "white",
+                  },
+                }}
+              />
               {children}
               <Footer />
-            </BagProvider>
+            </ShoppingBagProvider>
           </WishlistProvider>
         </AuthProvider>
       </body>

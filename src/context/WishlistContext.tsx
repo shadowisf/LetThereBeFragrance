@@ -13,6 +13,7 @@ import {
   readUserWishlist,
   removeFromWishlist,
 } from "../utils/general/wishlist";
+import { toast } from "sonner";
 
 type WishlistContextType = {
   wishlist: any[];
@@ -43,9 +44,12 @@ export default function WishlistProvider({
       }
 
       const { data, error } = await readUserWishlist(session.user);
-      if (!error) {
-        setWishlist(data || []);
+      if (error) {
+        setWishlist([]);
+        return;
       }
+
+      setWishlist(data || []);
     }
 
     loadWishlist();
@@ -53,15 +57,16 @@ export default function WishlistProvider({
 
   async function add(product: any) {
     if (!session?.user) {
-      alert("Please sign in to add fragrances to your wishlist.");
+      toast.error("Please sign in to add fragrances to your wishlist.");
       return;
     }
 
     const { data, error } = await addToWishlist(session.user, product);
     if (error) {
-      console.error(error);
       return;
     }
+
+    toast.success("Fragrance added to your wishlist.");
 
     setWishlist((prev) => {
       const alreadyExists = prev.some((item) => item.product.id === product.id);
@@ -72,15 +77,16 @@ export default function WishlistProvider({
 
   async function remove(product: any) {
     if (!session?.user) {
-      alert("Please sign in to remove fragrances from your wishlist.");
+      toast.error("Please sign in to remove fragrances from your wishlist.");
       return;
     }
 
     const { error } = await removeFromWishlist(session.user, product);
     if (error) {
-      console.error(error);
       return;
     }
+
+    toast.success("Fragrance removed from your wishlist.");
 
     setWishlist((prev) =>
       prev.filter((item) => item.product.id !== product.id)

@@ -5,6 +5,7 @@ import { Session } from "@supabase/supabase-js";
 import { createClient } from "@/src/utils/supabase/client";
 import { redirect } from "next/navigation";
 import { readSelfSession } from "../utils/general/authServer";
+import { toast } from "sonner";
 
 type AuthContextType = {
   session: Session | null;
@@ -56,6 +57,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
   async function signOut() {
     await supabase.auth.signOut();
     setSession(null);
+    toast.success("Signed out successfully.");
     redirect("/");
   }
 

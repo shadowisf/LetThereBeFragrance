@@ -28,6 +28,7 @@ export async function signIn(formData: FormData) {
       throw new Error("Invalid email or password.");
     }
 
+    console.log(`User signed in: ${data.user?.id}`);
     return { data, error: null };
   } catch (error) {
     console.error(error);
@@ -49,6 +50,7 @@ export async function signOut() {
       throw new Error("There was a problem signing out.");
     }
 
+    console.log("User signed out.");
     return { data: true, error: null };
   } catch (error) {
     console.error(error);

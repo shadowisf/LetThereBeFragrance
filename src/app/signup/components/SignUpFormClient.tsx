@@ -6,14 +6,11 @@ import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 import { CountryDropdown, RegionDropdown } from "react-country-region-selector";
 import { E164Number } from "libphonenumber-js";
-import SuccessMessage from "@/src/components/layout/SuccessMessage";
-import ErrorMessage from "@/src/components/layout/ErrorMessage";
 import { signUp } from "@/src/utils/general/authServer";
+import { toast } from "sonner";
 
 export default function SignUpFormClient() {
   const [isPending, startTransition] = useTransition();
-  const [success, setSuccess] = useState("");
-  const [error, setError] = useState("");
 
   const [phone, setPhone] = useState<E164Number | undefined>(undefined);
   const [country, setCountry] = useState("");
@@ -21,13 +18,14 @@ export default function SignUpFormClient() {
 
   async function handleConfirm(formData: FormData) {
     startTransition(async () => {
-      const { data, error } = await signUp(formData);
+      const { error } = await signUp(formData);
 
-      if (data) {
-        setSuccess(data);
-      } else if (error) {
-        setError(error);
+      if (error) {
+        toast.error(error);
+        return;
       }
+
+      toast.success("Signed up successfully.");
 
       setPhone(undefined);
       setCountry("");
@@ -40,8 +38,6 @@ export default function SignUpFormClient() {
       {/* insert loader here */}
 
       <form className="flex flex-col gap-8" action={handleConfirm}>
-        {error && <ErrorMessage>{error}</ErrorMessage>}
-
         <input
           type="text"
           name="fullName"
@@ -116,9 +112,6 @@ export default function SignUpFormClient() {
             autoComplete="off"
           />
         </div>
-
-        {error && <ErrorMessage>{error}</ErrorMessage>}
-        {success && <SuccessMessage>{success}</SuccessMessage>}
 
         <FilledButton size="lg" type="submit">
           Sign Up

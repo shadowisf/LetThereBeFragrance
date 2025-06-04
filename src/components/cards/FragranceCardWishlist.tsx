@@ -4,7 +4,7 @@ import { Minus, Plus, Trash } from "lucide-react";
 import { useState } from "react";
 import FilledButton from "../ui/FilledButton";
 import { useWishlist } from "@/src/context/WishlistContext";
-import { useBag } from "@/src/context/BagContext";
+import { useShoppingBag } from "@/src/context/ShoppingBagContext";
 
 type FragranceCardWishlistProps = {
   wishlist: any;
@@ -14,7 +14,7 @@ export default function FragranceCardWishlist({
   wishlist,
 }: FragranceCardWishlistProps) {
   const { remove } = useWishlist();
-  const { add } = useBag();
+  const { add } = useShoppingBag();
 
   const [quantity, setQuantity] = useState(1);
   const [selectedSize, setSelectedSize] = useState(0);

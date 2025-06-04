@@ -65,8 +65,9 @@ export async function signUp(formData: FormData) {
       throw new Error("There was an error saving your address.");
     }
 
+    console.log(`User ${user.id} signed up.`);
     return {
-      data: "Account created successfully.",
+      data,
       error: null,
     };
   } catch (error) {
@@ -86,6 +87,7 @@ export async function readSelfSession() {
 
     if (error) {
       console.error(error);
+      throw new Error("There was a problem retrieving your session.");
     }
 
     return { data, error: null };

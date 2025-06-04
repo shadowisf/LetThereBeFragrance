@@ -1,7 +1,7 @@
 import { ShoppingBasket, X } from "lucide-react";
 import FilledButton from "../ui/FilledButton";
-import FragranceCardBag from "../cards/FragranceCardBag";
-import { useBag } from "@/src/context/BagContext";
+import FragranceShoppingCardBag from "../cards/FragranceCardShoppingBag";
+import { useShoppingBag } from "@/src/context/ShoppingBagContext";
 import { useRouter } from "next/navigation";
 
 type SideBarShoppingBagProps = {
@@ -13,7 +13,7 @@ export default function SideBarShoppingBag({
   isShoppingBagOpen,
   closePanels,
 }: SideBarShoppingBagProps) {
-  const { bag } = useBag();
+  const { shoppingBag: bag } = useShoppingBag();
   const router = useRouter();
 
   const subtotal = bag.reduce((total, item) => {
@@ -45,7 +45,7 @@ export default function SideBarShoppingBag({
           <div className="space-y-8">
             {bag && bag.length > 0 ? (
               bag.map((item, index) => (
-                <FragranceCardBag key={index} bag={item} />
+                <FragranceShoppingCardBag key={index} bag={item} />
               ))
             ) : (
               <div className="space-y-16">

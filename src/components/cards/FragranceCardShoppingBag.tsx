@@ -1,5 +1,6 @@
 import { useShoppingBag } from "@/src/context/ShoppingBagContext";
 import { Trash } from "lucide-react";
+import { getImageUrl } from "@/src/utils/general/getImageUrl";
 
 type FragranceCardShoppingBagProps = {
   bag: any;
@@ -10,15 +11,15 @@ export default function FragranceShoppingCardBag({
 }: FragranceCardShoppingBagProps) {
   const { remove } = useShoppingBag();
 
+  const imageUrl = bag.product.image || getImageUrl(bag.product.id);
+
   return (
     <section className="flex gap-4 items-start w-full">
       <div className="space-y-2">
         <div
           className="w-32 h-32 bg-cover bg-center border flex justify-end items-start p-2 shrink-0"
           style={{
-            backgroundImage: `url(${
-              bag.product.image || "/perfume_default.png"
-            })`,
+            backgroundImage: `url(${imageUrl})`,
           }}
         />
         <div className="flex gap-4 items-center justify-between">

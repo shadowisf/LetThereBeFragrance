@@ -1,5 +1,8 @@
+"use client";
+
 import { Heart } from "lucide-react";
 import Link from "next/link";
+import { getImageUrl } from "@/src/utils/general/getImageUrl";
 
 type ProductCardHomeProps = {
   image: string;
@@ -16,6 +19,8 @@ export default function ProductCardHome({
   href,
   onClick,
 }: ProductCardHomeProps) {
+  const imageUrl = image || getImageUrl(name); // If using name as ID (adjust if needed)
+
   return (
     <Link
       className="flex flex-col gap-4 justify-center items-center w-full hover:scale-105 transition-hover duration-300"
@@ -24,7 +29,7 @@ export default function ProductCardHome({
       <div
         className="w-full aspect-square bg-cover bg-center border p-4 flex justify-end"
         style={{
-          backgroundImage: `url(${image ? image : "/perfume_default.png"})`,
+          backgroundImage: `url(${imageUrl})`,
         }}
       >
         <Heart

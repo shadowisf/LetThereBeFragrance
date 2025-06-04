@@ -3,6 +3,7 @@
 import { useWishlist } from "@/src/context/WishlistContext";
 import { Heart } from "lucide-react";
 import Link from "next/link";
+import { getImageUrl } from "@/src/utils/general/getImageUrl";
 
 type FragranceCardHomeProps = {
   product: any;
@@ -15,6 +16,8 @@ export default function FragranceCardHome({ product }: FragranceCardHomeProps) {
     (item: any) => item.product_id === product.id
   );
 
+  const imageUrl = product.image || getImageUrl(product.id);
+
   return (
     <Link
       className="flex flex-col gap-4 justify-center items-center w-full hover:scale-105 transition-hover duration-300"
@@ -23,9 +26,7 @@ export default function FragranceCardHome({ product }: FragranceCardHomeProps) {
       <div
         className="w-full aspect-square bg-cover bg-center border p-4 flex justify-end items-start"
         style={{
-          backgroundImage: `url(${
-            product.image ? product.image : "/perfume_default.png"
-          })`,
+          backgroundImage: `url(${imageUrl})`,
         }}
       >
         <Heart

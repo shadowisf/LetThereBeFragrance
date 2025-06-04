@@ -5,6 +5,7 @@ import { useState } from "react";
 import FilledButton from "../ui/FilledButton";
 import { useWishlist } from "@/src/context/WishlistContext";
 import { useShoppingBag } from "@/src/context/ShoppingBagContext";
+import { getImageUrl } from "@/src/utils/general/getImageUrl";
 
 type FragranceCardWishlistProps = {
   wishlist: any;
@@ -29,15 +30,16 @@ export default function FragranceCardWishlist({
     setQuantity((q) => (q > 1 ? q - 1 : 1));
   }
 
+  const imageUrl =
+    wishlist.product.image || getImageUrl(wishlist.product.id);
+
   return (
     <section className="flex gap-4 items-start w-full">
       <div className="flex flex-col items-center space-y-2">
         <div
           className="w-32 h-32 bg-cover bg-center border flex justify-end items-start p-2 shrink-0"
           style={{
-            backgroundImage: `url(${
-              wishlist.product.image || "/perfume_default.png"
-            })`,
+            backgroundImage: `url(${imageUrl})`,
           }}
         ></div>
 
@@ -47,7 +49,7 @@ export default function FragranceCardWishlist({
             <button
               onClick={decrementQuantity}
               className={`${
-                quantity === 1 && "pointer-events-none opacity-25"
+                quantity === 1 ? "pointer-events-none opacity-25" : ""
               } border p-1 hover:shadow-lg hover:scale-105 transition-hover duration-300`}
             >
               <Minus size={16} />
@@ -82,7 +84,7 @@ export default function FragranceCardWishlist({
             value={selectedSize}
             className="w-full border text-sm p-2 pr-10 focus:outline-none focus:ring-0 appearance-none"
           >
-            <option value="Select size">Select size</option>
+            <option value={0}>Select size</option>
             {sizes.map((size) => (
               <option key={size} value={size}>
                 {size}ml

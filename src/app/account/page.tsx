@@ -1,6 +1,6 @@
 import { useAuth } from "@/src/context/AuthContext";
 import YourAddressBookFormClient from "./components/YourAddressBookFormClient";
-import YourInformationFormClient from "./components/YourInformationFormClient";
+import YourAccountFormClient from "./components/YourAccountFormClient";
 import HelloUser from "./components/HelloUser";
 
 export default function AccountPage() {
@@ -19,7 +19,7 @@ export default function AccountPage() {
           </div>
 
           <div className="px-6 md:px-16 lg:px-48 space-y-8 max-w-4xl mx-auto">
-            <YourInformationFormClient />
+            <YourAccountFormClient />
           </div>
         </section>
 

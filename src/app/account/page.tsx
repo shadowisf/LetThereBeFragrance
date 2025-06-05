@@ -20,7 +20,9 @@ export default function AccountPage() {
   const { session, signOut } = useAuth();
   const searchParams = useSearchParams();
 
-  const [name, setName] = useState(session?.user?.user_metadata.display_name || "");
+  const [name, setName] = useState(
+    session?.user?.user_metadata.display_name || ""
+  );
   const [email, setEmail] = useState(session?.user?.email || "");
   const [phone, setPhone] = useState(session?.user?.user_metadata.phone || "");
   const [country, setCountry] = useState("United Arab Emirates");
@@ -62,7 +64,9 @@ export default function AccountPage() {
       {/* Greeting */}
       <div className="text-center space-y-2">
         <h1 className="text-4xl font-bold">Hello, {name}</h1>
-        <p className="text-lg text-gray-600">Welcome back to your account dashboard</p>
+        <p className="text-lg text-gray-600">
+          Welcome back to your account dashboard
+        </p>
       </div>
 
       {/* Account Info */}
@@ -136,14 +140,20 @@ export default function AccountPage() {
         </div>
 
         <div className="flex justify-center gap-4 mt-4">
-          <FilledButton size="lg" onClick={handleUpdate}>Update Account</FilledButton>
-          <FilledButton size="lg" onClick={signOut}>Sign Out</FilledButton>
+          <FilledButton size="lg" onClick={handleUpdate}>
+            Update Account
+          </FilledButton>
+          <FilledButton size="lg" onClick={signOut}>
+            Sign Out
+          </FilledButton>
         </div>
       </section>
 
       {/* Order History */}
       <section className="max-w-4xl mx-auto w-full">
-        <h2 className="text-2xl font-semibold text-center mb-6">Order History</h2>
+        <h2 className="text-2xl font-semibold text-center mb-6">
+          Order History
+        </h2>
         <div className="overflow-x-auto">
           <table className="table-auto border w-full text-left">
             <thead>
@@ -160,7 +170,9 @@ export default function AccountPage() {
                 <tr key={order.id}>
                   <td className="px-4 py-2 border">{order.id}</td>
                   <td className="px-4 py-2 border">{order.date}</td>
-                  <td className="px-4 py-2 border">${order.total.toFixed(2)}</td>
+                  <td className="px-4 py-2 border">
+                    ${order.total.toFixed(2)}
+                  </td>
                   <td className="px-4 py-2 border">{order.quantity}</td>
                   <td className="px-4 py-2 border">{order.size}</td>
                 </tr>
@@ -171,4 +183,4 @@ export default function AccountPage() {
       </section>
     </div>
   );
-} 
+}

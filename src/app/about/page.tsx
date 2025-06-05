@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
@@ -10,14 +10,14 @@ const AboutUs = () => {
   // Intersection Observer for scroll animations
   useEffect(() => {
     const observers = [];
-    
-    Object.keys(sectionRefs.current).forEach(key => {
+
+    Object.keys(sectionRefs.current).forEach((key) => {
       const element = sectionRefs.current[key];
       if (element) {
         const observer = new IntersectionObserver(
           ([entry]) => {
             if (entry.isIntersecting) {
-              setIsVisible(prev => ({ ...prev, [key]: true }));
+              setIsVisible((prev) => ({ ...prev, [key]: true }));
             }
           },
           { threshold: 0.1, rootMargin: "50px" }
@@ -27,7 +27,7 @@ const AboutUs = () => {
       }
     });
 
-    return () => observers.forEach(observer => observer.disconnect());
+    return () => observers.forEach((observer) => observer.disconnect());
   }, []);
 
   const setRef = (key) => (el) => {
@@ -48,7 +48,7 @@ const AboutUs = () => {
         />
         {/* Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/60" />
-        
+
         {/* Animated Hero Content */}
         <div className="absolute inset-0 flex items-center justify-center px-4">
           <div className="text-center">
@@ -58,7 +58,7 @@ const AboutUs = () => {
             <div className="w-24 h-1 bg-black mx-auto opacity-80"></div>
           </div>
         </div>
-        
+
         {/* Scroll Indicator */}
         <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
           <div className="w-6 h-10 border-2 border-black/60 rounded-full flex justify-center">
@@ -70,10 +70,12 @@ const AboutUs = () => {
       {/* Content Container */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Introduction Section */}
-        <section 
-          ref={setRef('intro')}
+        <section
+          ref={setRef("intro")}
           className={`py-12 sm:py-16 md:py-20 lg:py-24 border-b border-gray-200 transform transition-all duration-1000 ease-out ${
-            isVisible.intro ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+            isVisible.intro
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-10"
           }`}
         >
           <div className="text-center max-w-4xl mx-auto">
@@ -81,7 +83,8 @@ const AboutUs = () => {
               LET THERE BE FRAGRANCE
             </h2>
             <p className="text-base sm:text-lg md:text-xl text-gray-700 leading-relaxed max-w-3xl mx-auto">
-              In the beginning, when the world was void and formless, a whisper of creation filled the air—Let There Be Fragrance.
+              In the beginning, when the world was void and formless, a whisper
+              of creation filled the air—Let There Be Fragrance.
             </p>
             {/* Decorative Elements */}
             <div className="flex justify-center mt-8 space-x-2">
@@ -93,10 +96,12 @@ const AboutUs = () => {
         </section>
 
         {/* Mission Section */}
-        <section 
-          ref={setRef('mission')}
+        <section
+          ref={setRef("mission")}
           className={`py-12 sm:py-16 md:py-20 lg:py-24 transform transition-all duration-1000 ease-out ${
-            isVisible.mission ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+            isVisible.mission
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-10"
           }`}
         >
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 xl:gap-20 items-center">
@@ -122,7 +127,9 @@ const AboutUs = () => {
               <div className="relative">
                 <div className="absolute -left-4 top-0 w-1 h-full bg-gradient-to-b from-transparent via-gray-300 to-transparent"></div>
                 <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 leading-relaxed pl-8 italic">
-                  At Let There Be Fragrance, our mission is to create captivating, high-quality scents that tell stories, spark memories, and celebrate individuality.
+                  At Let There Be Fragrance, our mission is to create
+                  captivating, high-quality scents that tell stories, spark
+                  memories, and celebrate individuality.
                 </p>
               </div>
             </div>
@@ -130,10 +137,12 @@ const AboutUs = () => {
         </section>
 
         {/* Vision Section */}
-        <section 
-          ref={setRef('vision')}
+        <section
+          ref={setRef("vision")}
           className={`py-12 sm:py-16 md:py-20 lg:py-24 transform transition-all duration-1000 ease-out delay-200 ${
-            isVisible.vision ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+            isVisible.vision
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-10"
           }`}
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 xl:gap-20 items-center">
@@ -159,18 +168,22 @@ const AboutUs = () => {
               <div className="relative">
                 <div className="absolute -right-4 top-0 w-1 h-full bg-gradient-to-b from-transparent via-gray-300 to-transparent lg:block hidden"></div>
                 <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 leading-relaxed pr-8 italic">
-                  To awaken the senses and elevate everyday moments through the transformative power of fragrance, crafting a world where scent becomes a universal language of beauty, emotion, and identity.
+                  To awaken the senses and elevate everyday moments through the
+                  transformative power of fragrance, crafting a world where
+                  scent becomes a universal language of beauty, emotion, and
+                  identity.
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        
-        <section 
-          ref={setRef('values')}
+        <section
+          ref={setRef("values")}
           className={`py-12 sm:py-16 md:py-20 lg:py-24 transform transition-all duration-1000 ease-out delay-300 ${
-            isVisible.values ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+            isVisible.values
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-10"
           }`}
         >
           <div className="text-center mb-12">
@@ -180,11 +193,23 @@ const AboutUs = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { title: "Authenticity", desc: "Every scent tells a genuine story", icon: "✨" },
-              { title: "Quality", desc: "Premium ingredients for exceptional experiences", icon: "🌿" },
-              { title: "Innovation", desc: "Pushing boundaries in fragrance creation", icon: "🔬" }
+              {
+                title: "Authenticity",
+                desc: "Every scent tells a genuine story",
+                icon: "✨",
+              },
+              {
+                title: "Quality",
+                desc: "Premium ingredients for exceptional experiences",
+                icon: "🌿",
+              },
+              {
+                title: "Innovation",
+                desc: "Pushing boundaries in fragrance creation",
+                icon: "🔬",
+              },
             ].map((value, index) => (
-              <div 
+              <div
                 key={value.title}
                 className="text-center p-6 rounded-lg hover:bg-gray-50 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-lg group"
                 style={{ animationDelay: `${index * 100}ms` }}
@@ -192,7 +217,9 @@ const AboutUs = () => {
                 <div className="text-4xl mb-4 transform group-hover:scale-110 transition-transform duration-300">
                   {value.icon}
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">{value.title}</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                  {value.title}
+                </h3>
                 <p className="text-gray-600">{value.desc}</p>
               </div>
             ))}
@@ -200,19 +227,24 @@ const AboutUs = () => {
         </section>
 
         {/* Enhanced Quote Section */}
-        <section 
-          ref={setRef('quote')}
+        <section
+          ref={setRef("quote")}
           className={`py-12 sm:py-16 md:py-20 lg:py-24 transform transition-all duration-1000 ease-out delay-400 ${
-            isVisible.quote ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+            isVisible.quote
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-10"
           }`}
         >
           <div className="relative p-6 sm:p-8 md:p-12 lg:p-16 xl:p-20 text-center border-2 shadow-lg hover:shadow-xl transition-all duration-300">
-
             <div className="absolute top-4 left-4 text-6xl font-serif">"</div>
-            <div className="absolute bottom-4 right-4 text-6xl font-serif rotate-180">"</div>
-            
+            <div className="absolute bottom-4 right-4 text-6xl font-serif rotate-180">
+              "
+            </div>
+
             <blockquote className="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl text-gray-800 leading-relaxed italic font-light max-w-4xl mx-auto relative z-10">
-              Let There Be Fragrance is more than a brand. It's a movement. A quiet revolution of self-expression. Let scent be your story. Let it linger. Let it speak.
+              Let There Be Fragrance is more than a brand. It's a movement. A
+              quiet revolution of self-expression. Let scent be your story. Let
+              it linger. Let it speak.
             </blockquote>
             <footer className="mt-6 sm:mt-8 text-sm sm:text-base md:text-lg font-semibold text-gray-900 uppercase tracking-wide">
               Let there be fragrance

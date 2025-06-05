@@ -5,7 +5,6 @@ import { useState } from "react";
 import { Heart, Minus, Plus } from "lucide-react";
 import { useWishlist } from "@/src/context/WishlistContext";
 import { useShoppingBag } from "@/src/context/ShoppingBagContext";
-import { getImageUrl } from "@/src/utils/general/getImageUrl";
 
 type FragranceCardClientProps = {
   product: any;
@@ -37,15 +36,13 @@ export default function FragranceCardClient({
     setQuantity((q) => (q > 1 ? q - 1 : 1));
   }
 
-  const imageUrl = product.image || getImageUrl(product.id);
-
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 place-items-center">
       <section className="flex flex-col gap-4 justify-center items-center w-full max-w-100">
         <div
           className="w-full aspect-square bg-cover bg-center border p-4 flex justify-end"
           style={{
-          backgroundImage: `url(${imageUrl})`,
+            backgroundImage: `url(${product.image || `/perfume_default.png`})`,
           }}
         >
           <Heart

@@ -3,7 +3,6 @@
 import { useShoppingBag } from "@/src/context/ShoppingBagContext";
 import Image from "next/image";
 import FilledButton from "@/src/components/ui/FilledButton";
-import { getImageUrl } from "@/src/utils/general/getImageUrl";
 
 export default function CheckoutPage() {
   const { shoppingBag: bag } = useShoppingBag();
@@ -29,8 +28,7 @@ export default function CheckoutPage() {
             <h2 className="text-2xl font-semibold border-b pb-2">Your Items</h2>
 
             {bag.map((item, i) => {
-              const imageUrl =
-                item.product.image || getImageUrl(item.product.id);
+              const imageUrl = item.product.image || `/perfume_default.png`;
 
               return (
                 <div
@@ -49,9 +47,7 @@ export default function CheckoutPage() {
                       )}
                     </div>
                     <div className="ml-2">
-                      <p className="text-lg font-medium">
-                        {item.product.name}
-                      </p>
+                      <p className="text-lg font-medium">{item.product.name}</p>
                       <p className="text-sm text-gray-600">
                         Quantity: {item.quantity} • Size: {item.size}ml
                       </p>
@@ -66,7 +62,9 @@ export default function CheckoutPage() {
           </div>
 
           <div className="space-y-6">
-            <h2 className="text-2xl font-semibold border-b pb-2">Order Summary</h2>
+            <h2 className="text-2xl font-semibold border-b pb-2">
+              Order Summary
+            </h2>
             <div className="space-y-2">
               <div className="flex justify-between">
                 <span>Subtotal</span>
@@ -83,34 +81,34 @@ export default function CheckoutPage() {
             </div>
 
             <FilledButton
-            size="lg"
-            onClick={async () => {
-              const response = await fetch("/api/create-checkout-session", {
-                method: "POST",
-                headers: {
-                  "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                  items: bag.map((item) => ({
-                    name: item.product.name,
-                    price: item.product.price,
-                    quantity: item.quantity,
-                    image: item.product.image || getImageUrl(item.product.id),
-                  })),
-                }),
-              });
+              size="lg"
+              onClick={async () => {
+                const response = await fetch("/api/create-checkout-session", {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                  },
+                  body: JSON.stringify({
+                    items: bag.map((item) => ({
+                      name: item.product.name,
+                      price: item.product.price,
+                      quantity: item.quantity,
+                      image: item.product.image || `/perfume_default.png`,
+                    })),
+                  }),
+                });
 
-              const data = await response.json();
+                const data = await response.json();
 
-              if (data.url) {
-                window.location.href = data.url;
-              } else {
-                alert("Something went wrong.");
-              }
-            }}
-          >
-            Proceed to Payment
-          </FilledButton> 
+                if (data.url) {
+                  window.location.href = data.url;
+                } else {
+                  alert("Something went wrong.");
+                }
+              }}
+            >
+              Proceed to Payment
+            </FilledButton>
           </div>
         </div>
       )}

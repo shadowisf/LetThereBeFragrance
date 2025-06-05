@@ -1,4 +1,3 @@
-// src/pages/api/create-checkout-session.ts
 import { NextApiRequest, NextApiResponse } from "next";
 import Stripe from "stripe";
 
@@ -6,7 +5,10 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: "2023-08-16",
 });
 
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+export default async function handler(
+  req: NextApiRequest,
+  res: NextApiResponse
+) {
   if (req.method === "POST") {
     try {
       const { items } = req.body;
@@ -21,7 +23,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
               name: item.name,
               images: [item.image],
             },
-            unit_amount: item.price * 100, 
+            unit_amount: item.price * 100,
           },
           quantity: item.quantity,
         })),

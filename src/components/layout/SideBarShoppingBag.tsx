@@ -4,6 +4,20 @@ import FragranceShoppingCardBag from "../cards/FragranceCardShoppingBag";
 import { useShoppingBag } from "@/src/context/ShoppingBagContext";
 import { useRouter } from "next/navigation";
 
+export interface Product {
+  id: string; 
+  name: string;
+  price: number;
+  image: string;
+}
+
+export interface ShoppingBagItem {
+  product: Product;
+  quantity: number;
+  size: string;
+}
+
+
 type SideBarShoppingBagProps = {
   isShoppingBagOpen: boolean;
   closePanels: () => void;
@@ -36,7 +50,7 @@ export default function SideBarShoppingBag({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-32 px-6 text-lg pb-8">
-        <div className="order-2 lg: order-1  space-y-8">
+        <div className="order-2 lg:order-1 space-y-8">
           <div className="border-b flex justify-between items-center">
             <h1 className="text-3xl">Shopping Bag</h1>
             <h2>{bag.length} items</h2>
@@ -56,7 +70,6 @@ export default function SideBarShoppingBag({
                     color="white"
                     className="bg-black p-8 rounded-full"
                   />
-
                   <p className="text-center">Your shopping bag is empty</p>
                 </div>
 
@@ -64,7 +77,6 @@ export default function SideBarShoppingBag({
                   <p className="text-center">
                     Sniff out your favorite fragrances, and add them here!
                   </p>
-
                   <FilledButton
                     size={"lg"}
                     onClick={() => {
@@ -100,7 +112,15 @@ export default function SideBarShoppingBag({
             </div>
           </div>
 
-          <FilledButton size="sm">Proceed to Checkout</FilledButton>
+          <FilledButton
+            size="sm"
+            onClick={() => {
+              closePanels();
+              router.push("/checkout");
+            }}
+          >
+            Proceed to Checkout
+          </FilledButton>
         </div>
       </div>
     </div>

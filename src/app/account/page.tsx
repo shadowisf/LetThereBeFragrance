@@ -5,10 +5,20 @@ import { useAuth } from "@/src/context/AuthContext";
 import { toast } from "sonner";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+
+interface Order {
+  id: string;
+  date: string;
+  total: number;
+  quantity: number;
+  size: string;
+}
 
 export default function AccountPage() {
   const { session, signOut } = useAuth();
+  const searchParams = useSearchParams();
 
   const [name, setName] = useState(session?.user?.user_metadata.display_name || "");
   const [email, setEmail] = useState(session?.user?.email || "");
@@ -17,10 +27,35 @@ export default function AccountPage() {
   const [city, setCity] = useState("Dubai");
   const [address, setAddress] = useState("123 Sheikh Zayed Rd");
 
+  const [orders, setOrders] = useState<Order[]>([
+    {
+      id: "#12345",
+      date: "2025-05-10",
+      total: 89.99,
+      quantity: 1,
+      size: "50ml",
+    },
+  ]);
+
   const handleUpdate = () => {
     toast.success("Account updated (mock only)");
-    // TODO: Hook to backend/supabase update
   };
+
+  useEffect(() => {
+    const isSuccess = searchParams.get("success");
+    const latestTotal = searchParams.get("total");
+
+    if (isSuccess && latestTotal) {
+      const newOrder: Order = {
+        id: `#${Math.floor(Math.random() * 100000)}`,
+        date: new Date().toISOString().split("T")[0],
+        total: parseFloat(latestTotal),
+        quantity: 1,
+        size: "100ml", // default mock value
+      };
+      setOrders((prev) => [newOrder, ...prev]);
+    }
+  }, [searchParams]);
 
   return (
     <div className="py-30 px-6 md:px-16 lg:px-48 space-y-16">
@@ -33,7 +68,6 @@ export default function AccountPage() {
       {/* Account Info */}
       <section className="max-w-2xl mx-auto w-full space-y-6">
         <h2 className="text-2xl font-semibold text-center">Your Information</h2>
-
         <div className="space-y-4">
           <div>
             <label className="block mb-1">Name:</label>
@@ -117,20 +151,24 @@ export default function AccountPage() {
                 <th className="px-4 py-2 border">Order</th>
                 <th className="px-4 py-2 border">Placed On</th>
                 <th className="px-4 py-2 border">Total</th>
-                <th className="px-4 py-2 border">Status</th>
+                <th className="px-4 py-2 border">Quantity</th>
+                <th className="px-4 py-2 border">Size</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td className="px-4 py-2 border">#12345</td>
-                <td className="px-4 py-2 border">2025-05-10</td>
-                <td className="px-4 py-2 border">$89.99</td>
-                <td className="px-4 py-2 border">Shipped</td>
-              </tr>
+              {orders.map((order) => (
+                <tr key={order.id}>
+                  <td className="px-4 py-2 border">{order.id}</td>
+                  <td className="px-4 py-2 border">{order.date}</td>
+                  <td className="px-4 py-2 border">${order.total.toFixed(2)}</td>
+                  <td className="px-4 py-2 border">{order.quantity}</td>
+                  <td className="px-4 py-2 border">{order.size}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
       </section>
     </div>
   );
-}
+} 

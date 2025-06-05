@@ -18,7 +18,7 @@ import { toast } from "sonner";
 type ShoppingBagContextType = {
   shoppingBag: any[];
   add: (product: any, quantity: number, size: number) => Promise<void>;
-  remove: (bag: any) => Promise<void>;
+  remove: (bag: any, silent?: boolean) => Promise<void>;
 };
 
 const ShoppingBagContext = createContext<ShoppingBagContextType>({
@@ -29,7 +29,6 @@ const ShoppingBagContext = createContext<ShoppingBagContextType>({
 
 export function ShoppingBagProvider({ children }: { children: ReactNode }) {
   const { session } = useAuth();
-
   const [shoppingBag, setShoppingBag] = useState<any[]>([]);
 
   useEffect(() => {
@@ -53,10 +52,9 @@ export function ShoppingBagProvider({ children }: { children: ReactNode }) {
 
   async function add(product: any, quantity: number, size: number) {
     if (!session?.user) {
-      toast.error("Please sign in to add fragrances from your bag.");
+      toast.error("Please sign in to add fragrances to your bag.");
       return;
     }
-
 
     if (!size) {
       toast("⚠️ Please select a size.");
@@ -74,13 +72,12 @@ export function ShoppingBagProvider({ children }: { children: ReactNode }) {
     }
 
     toast.success("Fragrance added to your shopping bag.");
-
     setShoppingBag((prev) => [...prev, data]);
   }
 
-  async function remove(bag: any) {
+  async function remove(bag: any, silent = false) {
     if (!session?.user) {
-      toast("❌ Please sign in to remove items from your bag.");
+      if (!silent) toast("❌ Please sign in to remove items from your bag.");
       return;
     }
 
@@ -89,7 +86,7 @@ export function ShoppingBagProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    toast.success("Fragrance removed from your shopping bag.");
+    if (!silent) toast.success("Fragrance removed from your shopping bag.");
 
     setShoppingBag((prev) => prev.filter((item) => item.id !== bag.id));
   }

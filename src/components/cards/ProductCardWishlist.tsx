@@ -19,7 +19,7 @@ export default function ProductCardHome({
   href,
   onClick,
 }: ProductCardHomeProps) {
-  const imageUrl = image || getImageUrl(name); // If using name as ID (adjust if needed)
+  const imageUrl = image || getImageUrl(name); 
 
   return (
     <Link

@@ -51,23 +51,14 @@ export function ShoppingBagProvider({ children }: { children: ReactNode }) {
   }, [session?.user]);
 
   async function add(product: any, quantity: number, size: number) {
-    if (!session?.user) {
-      toast.error("Please sign in to add fragrances to your shopping bag.");
-      return;
-    }
-
-    if (!size) {
-      toast.error("Please select a size.");
-      return;
-    }
-
     const { data, error } = await addToShoppingBag(
-      session.user,
+      session?.user,
       product,
       quantity,
       size
     );
     if (error) {
+      toast.error(error);
       return;
     }
 
@@ -76,20 +67,13 @@ export function ShoppingBagProvider({ children }: { children: ReactNode }) {
   }
 
   async function remove(bag: any) {
-    if (!session?.user) {
-      toast.error(
-        "Please sign in to remove fragrances from your shopping bag."
-      );
-      return;
-    }
-
     const { error } = await removeFromShoppingBag(bag);
     if (error) {
+      toast.error(error);
       return;
     }
 
     toast.success("Fragrance removed from your shopping bag.");
-
     setShoppingBag((prev) => prev.filter((item) => item.id !== bag.id));
   }
 

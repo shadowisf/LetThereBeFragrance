@@ -1,116 +1,136 @@
-"use client";
-
-import FilledButton from "@/src/components/ui/FilledButton";
 import { useAuth } from "@/src/context/AuthContext";
-import { toast } from "sonner";
-import PhoneInput from "react-phone-number-input";
-import "react-phone-number-input/style.css";
-import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
-
-interface Order {
-  id: string;
-  date: string;
-  total: number;
-  quantity: number;
-  size: string;
-}
+import YourAddressBookFormClient from "./components/YourAddressBookFormClient";
+import YourInformationFormClient from "./components/YourInformationFormClient";
+import HelloUser from "./components/HelloUser";
 
 export default function AccountPage() {
-  const { session, signOut } = useAuth();
-  const searchParams = useSearchParams();
-
-  const [name, setName] = useState(
-    session?.user?.user_metadata.display_name || ""
-  );
-  const [email, setEmail] = useState(session?.user?.email || "");
-  const [phone, setPhone] = useState(session?.user?.user_metadata.phone || "");
-  const [country, setCountry] = useState("United Arab Emirates");
-  const [city, setCity] = useState("Dubai");
-  const [address, setAddress] = useState("123 Sheikh Zayed Rd");
-
-  const [orders, setOrders] = useState<Order[]>([
-    {
-      id: "#12345",
-      date: "2025-05-10",
-      total: 89.99,
-      quantity: 1,
-      size: "50ml",
-    },
-  ]);
-
-  const handleUpdate = () => {
-    toast.success("Account updated (mock only)");
-  };
-
-  useEffect(() => {
-    const isSuccess = searchParams.get("success");
-    const latestTotal = searchParams.get("total");
-
-    if (isSuccess && latestTotal) {
-      const newOrder: Order = {
-        id: `#${Math.floor(Math.random() * 100000)}`,
-        date: new Date().toISOString().split("T")[0],
-        total: parseFloat(latestTotal),
-        quantity: 1,
-        size: "100ml", // default mock value
-      };
-      setOrders((prev) => [newOrder, ...prev]);
-    }
-  }, [searchParams]);
-
   return (
-    <div className="py-30 px-6 md:px-16 lg:px-48 space-y-16">
-      {/* Greeting */}
-      <div className="text-center space-y-2">
-        <h1 className="text-4xl font-bold">Hello, {name}</h1>
-        <p className="text-lg text-gray-600">
-          Welcome back to your account dashboard
-        </p>
-      </div>
+    <>
+      <main className="space-y-48 py-48">
+        <section className="px-6 md:px-16 lg:px-48 space-y-8">
+          <HelloUser />
+        </section>
 
-      {/* Account Info */}
-      <section className="max-w-2xl mx-auto w-full space-y-6">
-        <h2 className="text-2xl font-semibold text-center">Your Information</h2>
-        <div className="space-y-4">
-          <div>
-            <label className="block mb-1">Name:</label>
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="w-full border px-3 py-2 rounded"
-            />
+        <section className="px-6 md:px-16 lg:px-48 space-y-8">
+          <div className="flex items-center gap-4">
+            <div className="flex-grow border-t border-black" />
+            <h1 className="font-bold text-3xl text-center">Your Information</h1>
+            <div className="flex-grow border-t border-black" />
           </div>
 
-          <div>
-            <label className="block mb-1">Email:</label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full border px-3 py-2 rounded"
-            />
+          <div className="px-6 md:px-16 lg:px-48 space-y-8 max-w-4xl mx-auto">
+            <YourInformationFormClient />
+          </div>
+        </section>
+
+        <section className="px-6 md:px-16 lg:px-48 space-y-8">
+          <div className="flex items-center gap-4">
+            <div className="flex-grow border-t border-black" />
+            <h1 className="font-bold text-3xl text-center">
+              Your Address Book
+            </h1>
+            <div className="flex-grow border-t border-black" />
           </div>
 
-          <div>
-            <label className="block mb-1">Phone:</label>
-            <PhoneInput
-              defaultCountry="AE"
-              placeholder="Phone Number"
-              value={phone}
-              onChange={setPhone}
-              className="w-full border px-3 py-2 rounded"
-            />
+          <div className="px-6 md:px-16 lg:px-48 space-y-8 max-w-4xl mx-auto">
+            <YourAddressBookFormClient />
           </div>
+        </section>
+      </main>
+
+      {/* <main className="py-48 px-6 md:px-16 lg:px-48 space-y-8">
+        <div className="flex items-center gap-4">
+          <div className="flex-grow border-t border-black" />
+          <h1 className="font-bold text-3xl text-center">Your Address Book</h1>
+          <div className="flex-grow border-t border-black" />
         </div>
 
-        {/* Address Section */}
-        <div className="space-y-4">
-          <h3 className="text-xl font-medium mt-6">Address</h3>
-          <div className="flex flex-col md:flex-row gap-4">
-            <div className="flex-1">
-              <label className="block mb-1">Country / Region:</label>
+        <section className="px-6 md:px-16 lg:px-48 space-y-8 max-w-4xl mx-auto">
+          <div className="space-y-4">
+            <div>
+              <label>Full Name:</label>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="w-full border px-3 py-2 rounded"
+              />
+            </div>
+            <div>
+              <label>Email:</label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full border px-3 py-2 rounded"
+              />
+            </div>
+            <div>
+              <label>Phone:</label>
+              <PhoneInput
+                defaultCountry="AE"
+                placeholder="Phone Number"
+                defaultValue={phone}
+                onChange={setPhone}
+                className="w-full border px-3 py-2 rounded"
+              />
+            </div>
+          </div>
+        </section>
+      </main> */}
+
+      {/* <div className="py-30 px-6 md:px-16 lg:px-48 space-y-16"> */}
+      {/* Greeting */}
+      {/* <div className="text-center space-y-2">
+          <h1 className="text-4xl font-bold">Hello, {name}</h1>
+          <p className="text-lg text-gray-600">
+            Welcome back to your account dashboard
+          </p>
+        </div> */}
+
+      {/* Account Info */}
+      {/* <section className="max-w-2xl mx-auto w-full space-y-6">
+          <h2 className="text-2xl font-semibold text-center">
+            Your Information
+          </h2>
+          <div className="space-y-4">
+            <div>
+              <label className="block mb-1">Name:</label>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="w-full border px-3 py-2 rounded"
+              />
+            </div>
+
+            <div>
+              <label className="block mb-1">Email:</label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full border px-3 py-2 rounded"
+              />
+            </div>
+
+            <div>
+              <label className="block mb-1">Phone:</label>
+              <PhoneInput
+                defaultCountry="AE"
+                placeholder="Phone Number"
+                defaultValue={phone}
+                onChange={setPhone}
+                className="w-full border px-3 py-2 rounded"
+              />
+            </div>
+          </div> */}
+
+      {/* Address Section */}
+      {/* <div className="space-y-4">
+            <h3 className="text-xl font-medium mt-6">Address Book</h3>
+            <div>
+              <label>Country:</label>
               <input
                 type="text"
                 value={country}
@@ -118,39 +138,29 @@ export default function AccountPage() {
                 className="w-full border px-3 py-2 rounded"
               />
             </div>
-            <div className="flex-1">
-              <label className="block mb-1">City:</label>
+            <div>
+              <label>Address:</label>
               <input
                 type="text"
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
                 className="w-full border px-3 py-2 rounded"
               />
             </div>
-          </div>
-          <div>
-            <label className="block mb-1">Address:</label>
-            <input
-              type="text"
-              value={address}
-              onChange={(e) => setAddress(e.target.value)}
-              className="w-full border px-3 py-2 rounded"
-            />
-          </div>
-        </div>
+          </div> */}
 
-        <div className="flex justify-center gap-4 mt-4">
-          <FilledButton size="lg" onClick={handleUpdate}>
-            Update Account
-          </FilledButton>
-          <FilledButton size="lg" onClick={signOut}>
-            Sign Out
-          </FilledButton>
-        </div>
-      </section>
+      {/*  <div className="flex justify-center gap-4 mt-4">
+            <FilledButton size="lg" onClick={handleUpdate}>
+              Update Account
+            </FilledButton>
+            <FilledButton size="lg" onClick={signOut}>
+              Sign Out
+            </FilledButton>
+          </div>
+        </section> */}
 
       {/* Order History */}
-      <section className="max-w-4xl mx-auto w-full">
+      {/* <section className="max-w-4xl mx-auto w-full">
         <h2 className="text-2xl font-semibold text-center mb-6">
           Order History
         </h2>
@@ -166,21 +176,18 @@ export default function AccountPage() {
               </tr>
             </thead>
             <tbody>
-              {orders.map((order) => (
-                <tr key={order.id}>
-                  <td className="px-4 py-2 border">{order.id}</td>
-                  <td className="px-4 py-2 border">{order.date}</td>
-                  <td className="px-4 py-2 border">
-                    ${order.total.toFixed(2)}
-                  </td>
-                  <td className="px-4 py-2 border">{order.quantity}</td>
-                  <td className="px-4 py-2 border">{order.size}</td>
-                </tr>
-              ))}
+              <tr>
+                <td className="px-4 py-2 border"></td>
+                <td className="px-4 py-2 border"></td>
+                <td className="px-4 py-2 border">$</td>
+                <td className="px-4 py-2 border"></td>
+                <td className="px-4 py-2 border"></td>
+              </tr>
             </tbody>
           </table>
         </div>
-      </section>
-    </div>
+      </section> */}
+      {/* </div> */}
+    </>
   );
 }

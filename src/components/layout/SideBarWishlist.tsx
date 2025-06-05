@@ -59,7 +59,7 @@ export default function SideBarWishlist({
                 </p>
 
                 <FilledButton
-                  size={"lg"}
+                  size="lg"
                   onClick={() => {
                     closePanels();
                     router.push("/catalogue");

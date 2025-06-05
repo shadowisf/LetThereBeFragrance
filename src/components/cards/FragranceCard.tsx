@@ -12,8 +12,8 @@ type FragranceCardHomeProps = {
 export default function FragranceCardHome({ product }: FragranceCardHomeProps) {
   const { wishlist, add, remove } = useWishlist();
   const [isDarkImage, setIsDarkImage] = useState(false);
-  const imgRef = useRef<HTMLImageElement>(null);
 
+  const imgRef = useRef<HTMLImageElement>(null);
   const imageUrl = product.image || `/perfume_default.png`;
   const isInWishlist = wishlist.some(
     (item: any) => item.product_id === product.id
@@ -48,7 +48,7 @@ export default function FragranceCardHome({ product }: FragranceCardHomeProps) {
       }
 
       const avgBrightness = (r + g + b) / (3 * pixelCount);
-      setIsDarkImage(avgBrightness < 128); // You can tweak this threshold
+      setIsDarkImage(avgBrightness < 128);
     };
   }, [imageUrl]);
 

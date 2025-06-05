@@ -3,15 +3,29 @@
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 
-const AboutUs = () => {
-  const [isVisible, setIsVisible] = useState({});
-  const sectionRefs = useRef({});
+type SectionKey = "intro" | "mission" | "vision" | "values" | "quote";
 
-  // Intersection Observer for scroll animations
+export default function AboutUsPage() {
+  const [isVisible, setIsVisible] = useState<Record<SectionKey, boolean>>({
+    intro: false,
+    mission: false,
+    vision: false,
+    values: false,
+    quote: false,
+  });
+
+  const sectionRefs = useRef<Record<SectionKey, HTMLElement | null>>({
+    intro: null,
+    mission: null,
+    vision: null,
+    values: null,
+    quote: null,
+  });
+
   useEffect(() => {
-    const observers = [];
+    const observers: IntersectionObserver[] = [];
 
-    Object.keys(sectionRefs.current).forEach((key) => {
+    (Object.keys(sectionRefs.current) as SectionKey[]).forEach((key) => {
       const element = sectionRefs.current[key];
       if (element) {
         const observer = new IntersectionObserver(
@@ -30,13 +44,13 @@ const AboutUs = () => {
     return () => observers.forEach((observer) => observer.disconnect());
   }, []);
 
-  const setRef = (key) => (el) => {
+  const setRef = (key: SectionKey) => (el: HTMLElement | null) => {
     sectionRefs.current[key] = el;
   };
 
   return (
     <div className="w-full overflow-hidden">
-      {/* Hero Video Section with Enhanced Overlay */}
+      {/* Hero Section */}
       <div className="relative w-full h-[70vh] sm:h-[80vh] md:h-screen">
         <video
           src="/aboutvid.mp4"
@@ -46,10 +60,7 @@ const AboutUs = () => {
           playsInline
           className="w-full h-full object-cover"
         />
-        {/* Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/60" />
-
-        {/* Animated Hero Content */}
         <div className="absolute inset-0 flex items-center justify-center px-4">
           <div className="text-center">
             <h1 className="text-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold drop-shadow-2xl leading-tight mb-4">
@@ -58,8 +69,6 @@ const AboutUs = () => {
             <div className="w-24 h-1 bg-black mx-auto opacity-80"></div>
           </div>
         </div>
-
-        {/* Scroll Indicator */}
         <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
           <div className="w-6 h-10 border-2 border-black/60 rounded-full flex justify-center">
             <div className="w-1 h-3 bg-black/60 rounded-full mt-2 animate-pulse"></div>
@@ -67,9 +76,9 @@ const AboutUs = () => {
         </div>
       </div>
 
-      {/* Content Container */}
+      {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Introduction Section */}
+        {/* Introduction */}
         <section
           ref={setRef("intro")}
           className={`py-12 sm:py-16 md:py-20 lg:py-24 border-b border-gray-200 transform transition-all duration-1000 ease-out ${
@@ -86,7 +95,6 @@ const AboutUs = () => {
               In the beginning, when the world was void and formless, a whisper
               of creation filled the air—Let There Be Fragrance.
             </p>
-            {/* Decorative Elements */}
             <div className="flex justify-center mt-8 space-x-2">
               <div className="w-2 h-2 bg-gray-400 rounded-full animate-pulse"></div>
               <div className="w-2 h-2 bg-gray-400 rounded-full animate-pulse delay-100"></div>
@@ -95,7 +103,7 @@ const AboutUs = () => {
           </div>
         </section>
 
-        {/* Mission Section */}
+        {/* Mission */}
         <section
           ref={setRef("mission")}
           className={`py-12 sm:py-16 md:py-20 lg:py-24 transform transition-all duration-1000 ease-out ${
@@ -111,7 +119,6 @@ const AboutUs = () => {
               </h2>
               <div className="flex justify-start">
                 <div className="relative transform transition-all duration-500 hover:scale-105 hover:rotate-2">
-                  <div className="absolute inset-0 group-hover:opacity-70 transition-opacity duration-300"></div>
                   <Image
                     src="/flower.png"
                     alt="Mission - Fragrance Flower"
@@ -136,7 +143,7 @@ const AboutUs = () => {
           </div>
         </section>
 
-        {/* Vision Section */}
+        {/* Vision */}
         <section
           ref={setRef("vision")}
           className={`py-12 sm:py-16 md:py-20 lg:py-24 transform transition-all duration-1000 ease-out delay-200 ${
@@ -152,7 +159,6 @@ const AboutUs = () => {
               </h2>
               <div className="flex justify-start lg:justify-end">
                 <div className="relative transform transition-all duration-500 hover:scale-105 hover:-rotate-2">
-                  <div className="absolute inset-0 group-hover:opacity-70 transition-opacity duration-300"></div>
                   <Image
                     src="/flower.png"
                     alt="Vision - Fragrance Flower"
@@ -178,6 +184,7 @@ const AboutUs = () => {
           </div>
         </section>
 
+        {/* Values */}
         <section
           ref={setRef("values")}
           className={`py-12 sm:py-16 md:py-20 lg:py-24 transform transition-all duration-1000 ease-out delay-300 ${
@@ -226,7 +233,7 @@ const AboutUs = () => {
           </div>
         </section>
 
-        {/* Enhanced Quote Section */}
+        {/* Quote Section */}
         <section
           ref={setRef("quote")}
           className={`py-12 sm:py-16 md:py-20 lg:py-24 transform transition-all duration-1000 ease-out delay-400 ${
@@ -253,10 +260,8 @@ const AboutUs = () => {
         </section>
       </div>
 
-      {/* Bottom Spacing */}
+      {/* Bottom Spacer */}
       <div className="h-12 sm:h-16 md:h-20" />
     </div>
   );
-};
-
-export default AboutUs;
+}

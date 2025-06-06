@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import ErrorMessage from "@/src/components/layout/ErrorMessage";
 import CatalogueClient from "./components/CatalogueClient";
 import { readAllFragrances } from "@/src/utils/general/fragrance";

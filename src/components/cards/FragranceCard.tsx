@@ -66,6 +66,7 @@ export default function FragranceCardHome({ product }: FragranceCardHomeProps) {
           className="w-full aspect-square bg-cover bg-center border p-4 flex justify-end items-start relative"
           style={{ backgroundImage: `url(${imageUrl})` }}
         >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             ref={imgRef}
             src={imageUrl}

@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useWishlist } from "@/src/context/WishlistContext";
 import { Heart } from "lucide-react";
 import Link from "next/link";
+import Spinner from "../ui/Spinner";
 
 type FragranceCardHomeProps = {
   product: any;
@@ -11,6 +12,8 @@ type FragranceCardHomeProps = {
 
 export default function FragranceCardHome({ product }: FragranceCardHomeProps) {
   const { wishlist, add, remove } = useWishlist();
+
+  const [isPending, startTransition] = useTransition();
   const [isDarkImage, setIsDarkImage] = useState(false);
 
   const imgRef = useRef<HTMLImageElement>(null);
@@ -53,39 +56,45 @@ export default function FragranceCardHome({ product }: FragranceCardHomeProps) {
   }, [imageUrl]);
 
   return (
-    <Link
-      className="flex flex-col gap-4 justify-center items-center w-full hover:scale-105 transition-transform duration-300"
-      href={`/product/${product.id}`}
-    >
-      <div
-        className="w-full aspect-square bg-cover bg-center border p-4 flex justify-end items-start relative"
-        style={{ backgroundImage: `url(${imageUrl})` }}
+    <>
+      {isPending && <Spinner />}
+
+      <Link
+        className="flex flex-col gap-4 justify-center items-center w-full hover:scale-105 transition-transform duration-300"
+        href={`/product/${product.id}`}
       >
-        <img
-          ref={imgRef}
-          src={imageUrl}
-          alt=""
-          className="hidden"
-          crossOrigin="anonymous"
-        />
+        <div
+          className="w-full aspect-square bg-cover bg-center border p-4 flex justify-end items-start relative"
+          style={{ backgroundImage: `url(${imageUrl})` }}
+        >
+          <img
+            ref={imgRef}
+            src={imageUrl}
+            alt=""
+            className="hidden"
+            crossOrigin="anonymous"
+          />
 
-        <Heart
-          size={24}
-          className="cursor-pointer"
-          fill={isInWishlist ? (isDarkImage ? "white" : "black") : "none"}
-          color={isDarkImage ? "white" : "black"}
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            isInWishlist ? remove(product) : add(product);
-          }}
-        />
-      </div>
+          <Heart
+            size={24}
+            className="cursor-pointer"
+            fill={isInWishlist ? (isDarkImage ? "white" : "black") : "none"}
+            color={isDarkImage ? "white" : "black"}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              isInWishlist
+                ? startTransition(async () => remove(product))
+                : startTransition(async () => add(product));
+            }}
+          />
+        </div>
 
-      <div className="text-center">
-        <p className="text-xl font-semibold">{product.name}</p>
-        <p className="text-gray-700 text-md">AED {product.price}</p>
-      </div>
-    </Link>
+        <div className="text-center">
+          <p className="text-xl font-semibold">{product.name}</p>
+          <p className="text-gray-700 text-md">AED {product.price}</p>
+        </div>
+      </Link>
+    </>
   );
 }

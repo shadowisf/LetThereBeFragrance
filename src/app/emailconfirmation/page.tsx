@@ -3,7 +3,6 @@
 import { redirect, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import ErrorMessage from "@/src/components/layout/ErrorMessage";
-import FilledButton from "@/src/components/ui/FilledButton";
 
 export default function EmailConfirmationPage() {
   const searchParams = useSearchParams();

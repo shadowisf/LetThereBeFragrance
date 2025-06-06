@@ -14,7 +14,7 @@ export async function readUserOrders(user: any) {
     order_item (
       *,
       product (
-        name
+        *
       )
     )
   `

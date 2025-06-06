@@ -25,7 +25,7 @@ export default function NavBar() {
   }
 
   return (
-    <nav className="px-12 py-10 z-100 w-full flex justify-between items-center absolute top-0 left-0">
+    <nav className="px-12 py-10 z-10 w-full flex justify-between items-center absolute top-0 left-0">
       {/* left */}
       <button
         onClick={() => {

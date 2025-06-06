@@ -20,32 +20,6 @@ export default function SignInPage() {
             <u>Sign Up</u>
           </Link>
         </p>
-
-        <Link href="/forgetpassword">
-          <u>Forget Password?</u>
-        </Link>
-
-        {/* {showForgotForm && (
-            <div className="p-4 rounded mt-4 space-y-4 border">
-              <p className="text-sm">
-                Enter your email to receive a password reset link:
-              </p>
-              <input
-                type="email"
-                placeholder="Your Email"
-                className="w-full border-b py-2"
-              />
-              <FilledButton size="md" type="button">
-                Send Reset Link
-              </FilledButton>
-            </div>
-          )}
-
-          {message && (
-            <div className="text-sm mt-4 text-center bg-yellow-100 text-yellow-800 p-2 rounded">
-              {message}
-            </div>
-          )} */}
       </section>
     </main>
   );

@@ -1,13 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import { createClient } from "../../utils/supabase/client";
-
-const supabase = createClient();
-
-const ResetPassword = () => {
-  const router = useRouter();
+export default function ForgetPasswordPage() {
+  /* const router = useRouter();
   const searchParams = useSearchParams();
 
   const [newPassword, setNewPassword] = useState("");
@@ -68,14 +62,14 @@ const ResetPassword = () => {
         <p>Validating token...</p>
       </div>
     );
-  }
+  } */
 
   return (
     <main className="min-h-screen flex items-center justify-center px-4">
       <div className="max-w-md w-full space-y-6 border p-6 shadow-md">
         <h1 className="text-2xl font-semibold text-center">Reset Password</h1>
 
-        <input
+        {/* <input
           type="password"
           placeholder="New Password"
           value={newPassword}
@@ -101,10 +95,8 @@ const ResetPassword = () => {
           className="w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition"
         >
           Set New Password
-        </button>
+        </button> */}
       </div>
     </main>
   );
-};
-
-export default ResetPassword;
+}

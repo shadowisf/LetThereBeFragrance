@@ -17,8 +17,8 @@ export default function CatalogueClient({ data }: CatalogueClientProps) {
   const [filtered, setFiltered] = useState(data);
 
   useEffect(() => {
-    const sort = searchParams.get("sort") ?? "a-z";
-    const filter = searchParams.get("filter") ?? "all";
+    const sort = searchParams?.get("sort") ?? "a-z";
+    const filter = searchParams?.get("filter") ?? "all";
 
     setSortBy(sort.toLowerCase());
     setFilterBy(filter.toLowerCase());
@@ -65,13 +65,13 @@ export default function CatalogueClient({ data }: CatalogueClientProps) {
   }, [sortBy, filterBy, data]);
 
   function handleSortChange(value: string) {
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(searchParams?.toString());
     params.set("sort", value);
     router.push(`/catalogue?${params.toString()}`);
   }
 
   function handleFilterChange(value: string) {
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(searchParams?.toString());
     params.set("filter", value);
     router.push(`/catalogue?${params.toString()}`);
   }

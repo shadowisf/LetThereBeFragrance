@@ -8,6 +8,7 @@ import { CountryDropdown, RegionDropdown } from "react-country-region-selector";
 import { E164Number } from "libphonenumber-js";
 import { signUp } from "@/src/utils/general/authServer";
 import { toast } from "sonner";
+import Spinner from "@/src/components/ui/Spinner";
 
 export default function SignUpFormClient() {
   const [isPending, startTransition] = useTransition();
@@ -35,7 +36,7 @@ export default function SignUpFormClient() {
 
   return (
     <>
-      {/* insert loader here */}
+      {isPending && <Spinner />}
 
       <form className="flex flex-col gap-8" action={handleConfirm}>
         <input

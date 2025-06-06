@@ -6,6 +6,7 @@ import {
   useState,
   ReactNode,
   useEffect,
+  useTransition,
 } from "react";
 import { useAuth } from "./AuthContext";
 import {
@@ -29,6 +30,7 @@ const ShoppingBagContext = createContext<ShoppingBagContextType>({
 
 export function ShoppingBagProvider({ children }: { children: ReactNode }) {
   const { session } = useAuth();
+
   const [shoppingBag, setShoppingBag] = useState<any[]>([]);
 
   useEffect(() => {

@@ -1,13 +1,16 @@
 "use client";
 
 import FilledButton from "@/src/components/ui/FilledButton";
+import Spinner from "@/src/components/ui/Spinner";
 import { useAuth } from "@/src/context/AuthContext";
 import { readUserOrders } from "@/src/utils/general/order";
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useEffect, useState, useTransition } from "react";
 
 export default function AccountIntroClient() {
   const { session, signOut } = useAuth();
 
+  const [isPending, startTrasition] = useTransition();
   const [orderData, setOrderData] = useState<string[] | null>([]);
 
   useEffect(() => {
@@ -27,6 +30,8 @@ export default function AccountIntroClient() {
 
   return (
     <>
+      {isPending && <Spinner />}
+
       <div className="flex items-center gap-4">
         <div className="flex-grow border-t border-black" />
         <h1 className="font-bold text-3xl text-center">
@@ -40,36 +45,37 @@ export default function AccountIntroClient() {
       </div>
 
       <div className="px-6 md:px-16 lg:px-48 space-y-8">
-        <table className="w-full border border-gray-300 text-left">
-          <thead className="bg-gray-100">
+        <table className="w-full border text-left">
+          <thead>
             <tr>
-              <th className="px-4 py-2 border-b">Order ID</th>
-              <th className="px-4 py-2 border-b">Items</th>
-              <th className="px-4 py-2 border-b">Status</th>
-              <th className="px-4 py-2 border-b">Total</th>
-              <th className="px-4 py-2 border-b">Date</th>
+              <th className="px-4 py-2 border">Order ID</th>
+              <th className="px-4 py-2 border">Fragrances</th>
+              <th className="px-4 py-2 border">Status</th>
+              <th className="px-4 py-2 border">Total</th>
+              <th className="px-4 py-2 border">Date</th>
             </tr>
           </thead>
           <tbody>
             {orderData && orderData.length > 0 ? (
               orderData?.map((order: any) => (
                 <tr key={order.id}>
-                  <td className="px-4 py-2 border-b">{order.id}</td>
-                  <td className="px-4 py-2 border-b">
+                  <td className="px-4 py-2 border">{order.id}</td>
+                  <td className="px-4 py-2 border">
                     <div>
                       {order.order_item.map((item: any, index: number) => (
                         <div key={index}>
-                          {item.quantity}x {item.size}ml {item.product.name}
+                          {item.quantity}x {item.size}ml{" "}
+                          <Link href={`/product/${item.product.id}`}>
+                            <u>{item.product.name}</u>
+                          </Link>
                         </div>
                       ))}
                     </div>
                   </td>
-                  <td className="px-4 py-2 border-b capitalize">
+                  <td className="px-4 py-2 border capitalize">
                     {order.status}
                   </td>
-                  <td className="px-4 py-2 border-b">
-                    AED {order.total_price}
-                  </td>
+                  <td className="px-4 py-2 border">AED {order.total_price}</td>
                   <td className="px-4 py-2 border-b">
                     {new Date(order.created_at).toLocaleDateString()}
                   </td>
@@ -87,7 +93,14 @@ export default function AccountIntroClient() {
       </div>
 
       <div className="px-6 md:px-16 lg:px-48 space-y-8 flex justify-end">
-        <FilledButton size="lg" onClick={signOut}>
+        <FilledButton
+          size="lg"
+          onClick={() =>
+            startTrasition(async () => {
+              signOut;
+            })
+          }
+        >
           Sign Out
         </FilledButton>
       </div>

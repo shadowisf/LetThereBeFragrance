@@ -14,8 +14,8 @@ import {
   removeFromWishlist,
 } from "../utils/general/wishlist";
 import { toast } from "sonner";
-import { Fragrance } from "../app/types/fragrance";
-import { Wishlist } from "../app/types/wishlist";
+import { Fragrance } from "../types/fragrance";
+import { Wishlist } from "../types/wishlist";
 
 type WishlistContextType = {
   wishlist: Wishlist[];

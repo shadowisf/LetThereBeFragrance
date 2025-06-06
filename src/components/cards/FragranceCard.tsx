@@ -5,7 +5,7 @@ import { useWishlist } from "@/src/context/WishlistContext";
 import { Heart } from "lucide-react";
 import Link from "next/link";
 import Spinner from "../ui/Spinner";
-import { Fragrance } from "@/src/app/types/fragrance";
+import { Fragrance } from "@/src/types/fragrance";
 
 type FragranceCardHomeProps = {
   product: Fragrance;

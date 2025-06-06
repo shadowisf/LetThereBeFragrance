@@ -5,7 +5,9 @@ export type ShoppingBag = {
   created_at: Date;
   size: number;
   quantity: number;
+  total_price: number;
   product: {
+    id: string;
     name: string;
     price: number;
     image: string;

@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import FragranceCardHome from "../../../components/cards/FragranceCard";
 import { useSearchParams, useRouter } from "next/navigation";
-import { Fragrance } from "../../types/fragrance";
+import { Fragrance } from "../../../types/fragrance";
 
 type CatalogueClientProps = {
   data: Fragrance[];

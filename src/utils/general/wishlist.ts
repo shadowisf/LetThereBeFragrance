@@ -2,7 +2,7 @@
 
 import { User } from "@supabase/supabase-js";
 import { createClient } from "../supabase/server";
-import { Fragrance } from "@/src/app/types/fragrance";
+import { Fragrance } from "@/src/types/fragrance";
 
 export async function readUserWishlist(user: User | undefined) {
   const supabase = await createClient();

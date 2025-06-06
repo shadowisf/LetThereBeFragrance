@@ -2,7 +2,7 @@
 
 import { User } from "@supabase/supabase-js";
 import { createClient } from "../supabase/server";
-import { ShoppingBagOrder } from "@/src/app/types/shoppingBag";
+import { ShoppingBag, ShoppingBagOrder } from "@/src/types/shoppingBag";
 
 export async function readUserOrders(user: User | undefined) {
   const supabase = await createClient();
@@ -48,7 +48,7 @@ export async function readUserOrders(user: User | undefined) {
 
 export async function createOrder(
   user: User | undefined,
-  shoppingBag: ShoppingBagOrder[]
+  shoppingBag: ShoppingBag[]
 ) {
   const supabase = await createClient();
 

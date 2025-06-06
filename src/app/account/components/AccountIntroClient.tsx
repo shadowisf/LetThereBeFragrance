@@ -6,7 +6,7 @@ import { useAuth } from "@/src/context/AuthContext";
 import { readUserOrders } from "@/src/utils/general/order";
 import Link from "next/link";
 import { useEffect, useState, useTransition } from "react";
-import { Order } from "../../types/order";
+import { Order } from "../../../types/order";
 
 export default function AccountIntroClient() {
   const { session, signOut } = useAuth();

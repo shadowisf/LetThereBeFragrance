@@ -1,4 +1,4 @@
-import { OrderCheckout } from "@/src/app/types/order";
+import { OrderCheckout } from "@/src/types/order";
 import { NextApiRequest, NextApiResponse } from "next";
 import Stripe from "stripe";
 

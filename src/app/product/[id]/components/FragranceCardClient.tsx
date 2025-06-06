@@ -6,7 +6,7 @@ import { Heart, Minus, Plus } from "lucide-react";
 import { useWishlist } from "@/src/context/WishlistContext";
 import { useShoppingBag } from "@/src/context/ShoppingBagContext";
 import Spinner from "@/src/components/ui/Spinner";
-import { Fragrance } from "@/src/app/types/fragrance";
+import { Fragrance } from "@/src/types/fragrance";
 
 type FragranceCardClientProps = {
   fragrance: Fragrance;

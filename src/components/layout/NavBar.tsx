@@ -105,7 +105,7 @@ export default function NavBar() {
       {(isNavSideBarOpen || isWishlistOpen || isShoppingBagOpen) && (
         <div
           className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40"
-          onClick={closePanels}
+          /* onClick={closePanels} */
         />
       )}
 

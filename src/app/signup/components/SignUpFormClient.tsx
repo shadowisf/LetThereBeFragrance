@@ -1,7 +1,7 @@
 "use client";
 
 import FilledButton from "@/src/components/ui/FilledButton";
-import { startTransition, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 import { CountryDropdown, RegionDropdown } from "react-country-region-selector";

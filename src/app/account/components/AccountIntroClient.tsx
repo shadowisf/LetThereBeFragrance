@@ -97,7 +97,7 @@ export default function AccountIntroClient() {
           size="lg"
           onClick={() =>
             startTrasition(async () => {
-              signOut;
+              signOut();
             })
           }
         >

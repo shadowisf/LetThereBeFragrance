@@ -14,7 +14,7 @@ import {
   removeFromShoppingBag,
 } from "../utils/general/shoppingBag";
 import { toast } from "sonner";
-import { ShoppingBag, ShoppingBagOrder } from "../types/shoppingBag";
+import { ShoppingBag } from "../types/shoppingBag";
 import { Fragrance } from "../types/fragrance";
 
 type ShoppingBagContextType = {

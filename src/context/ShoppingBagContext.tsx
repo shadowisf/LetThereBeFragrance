@@ -18,7 +18,7 @@ import { toast } from "sonner";
 type ShoppingBagContextType = {
   shoppingBag: any[];
   add: (product: any, quantity: number, size: number) => Promise<void>;
-  remove: (bag: any) => Promise<void>;
+  remove: (bag: any, silent?: boolean) => Promise<void>;
 };
 
 const ShoppingBagContext = createContext<ShoppingBagContextType>({
@@ -66,10 +66,14 @@ export function ShoppingBagProvider({ children }: { children: ReactNode }) {
     setShoppingBag((prev) => [...prev, data]);
   }
 
-  async function remove(bag: any) {
+  async function remove(bag: any, silent?: boolean) {
     const { error } = await removeFromShoppingBag(bag);
     if (error) {
       toast.error(error);
+      return;
+    }
+
+    if (silent) {
       return;
     }
 

@@ -28,7 +28,7 @@ export default async function handler(
           },
           quantity: item.quantity,
         })),
-        success_url: `${req.headers.origin}/success`,
+        success_url: `${req.headers.origin}/orderconfirmation`,
         cancel_url: `${req.headers.origin}/`,
       });
 

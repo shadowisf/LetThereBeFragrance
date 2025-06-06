@@ -42,7 +42,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     async function loadSession() {
       const { data, error } = await readSelf();
 
-      if (data?.session && data?.address) {
+      if (data) {
         setSession(data.session);
         setAddressData(data.address);
         setLoading(false);

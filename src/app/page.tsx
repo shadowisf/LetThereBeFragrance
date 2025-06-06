@@ -5,7 +5,7 @@ import ArrowButton from "../components/ui/ArrowButton";
 import FragranceCardHome from "../components/cards/FragranceCard";
 import FilledButton from "../components/ui/FilledButton";
 import ErrorMessage from "../components/layout/ErrorMessage";
-import { filterFragrances, sortFragrances } from "../utils/general/product";
+import { filterFragrances, sortFragrances } from "../utils/general/fragrance";
 
 export default async function HomePage() {
   const { data: productsForHer, error: productsForHerError } =

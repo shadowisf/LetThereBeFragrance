@@ -1,5 +1,4 @@
-import { Fragrance } from "@/src/app/types/fragrance";
-import { Order, OrderCheckout, OrderItem } from "@/src/app/types/order";
+import { OrderCheckout } from "@/src/app/types/order";
 import { NextApiRequest, NextApiResponse } from "next";
 import Stripe from "stripe";
 
@@ -35,8 +34,9 @@ export default async function handler(
       });
 
       res.status(200).json({ url: session.url });
-    } catch (err: any) {
-      res.status(500).json({ error: err.message });
+    } catch (err) {
+      const msg = (err as Error).message;
+      res.status(500).json({ error: msg });
     }
   } else {
     res.setHeader("Allow", "POST");

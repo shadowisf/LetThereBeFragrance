@@ -243,15 +243,17 @@ export default function AboutUsPage() {
           }`}
         >
           <div className="relative p-6 sm:p-8 md:p-12 lg:p-16 xl:p-20 text-center border-2 shadow-lg hover:shadow-xl transition-all duration-300">
-            <div className="absolute top-4 left-4 text-6xl font-serif">"</div>
+            <div className="absolute top-4 left-4 text-6xl font-serif">
+              &quot;
+            </div>
             <div className="absolute bottom-4 right-4 text-6xl font-serif rotate-180">
-              "
+              &quot;
             </div>
 
-            <blockquote className="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl text-gray-800 leading-relaxed italic font-light max-w-4xl mx-auto relative z-10">
-              Let There Be Fragrance is more than a brand. It's a movement. A
-              quiet revolution of self-expression. Let scent be your story. Let
-              it linger. Let it speak.
+            <blockquote className="...">
+              Let There Be Fragrance is more than a brand. It&apos;s a movement.
+              A quiet revolution of self-expression. Let scent be your story.
+              Let it linger. Let it speak.
             </blockquote>
             <footer className="mt-6 sm:mt-8 text-sm sm:text-base md:text-lg font-semibold text-gray-900 uppercase tracking-wide">
               Let there be fragrance

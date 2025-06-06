@@ -1,11 +1,18 @@
 "use server";
 
+import { User } from "@supabase/supabase-js";
 import { createClient } from "../supabase/server";
+import { Fragrance } from "@/src/app/types/fragrance";
 
-export async function readUserWishlist(user: any) {
+export async function readUserWishlist(user: User | undefined) {
   const supabase = await createClient();
 
   try {
+    if (!user) {
+      console.error("User is not logged in.");
+      throw new Error("Please sign in to view your wishlist.");
+    }
+
     const { data, error } = await supabase
       .from("wishlist")
       .select(`*, product:product_id(*)`)
@@ -30,7 +37,10 @@ export async function readUserWishlist(user: any) {
   }
 }
 
-export async function addToWishlist(user: any, product: any) {
+export async function addToWishlist(
+  user: User | undefined,
+  product: Fragrance
+) {
   const supabase = await createClient();
 
   try {
@@ -68,7 +78,10 @@ export async function addToWishlist(user: any, product: any) {
   }
 }
 
-export async function removeFromWishlist(user: any, product: any) {
+export async function removeFromWishlist(
+  user: User | undefined,
+  product: Fragrance
+) {
   const supabase = await createClient();
 
   try {

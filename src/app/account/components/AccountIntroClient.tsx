@@ -6,12 +6,13 @@ import { useAuth } from "@/src/context/AuthContext";
 import { readUserOrders } from "@/src/utils/general/order";
 import Link from "next/link";
 import { useEffect, useState, useTransition } from "react";
+import { Order } from "../../types/order";
 
 export default function AccountIntroClient() {
   const { session, signOut } = useAuth();
 
   const [isPending, startTrasition] = useTransition();
-  const [orderData, setOrderData] = useState<string[] | null>([]);
+  const [orderData, setOrderData] = useState<Order[] | null>([]);
 
   useEffect(() => {
     async function loadOrders() {
@@ -57,12 +58,12 @@ export default function AccountIntroClient() {
           </thead>
           <tbody>
             {orderData && orderData.length > 0 ? (
-              orderData?.map((order: any) => (
+              orderData?.map((order) => (
                 <tr key={order.id}>
                   <td className="px-4 py-2 border">{order.id}</td>
                   <td className="px-4 py-2 border">
                     <div>
-                      {order.order_item.map((item: any, index: number) => (
+                      {order.order_item.map((item, index: number) => (
                         <div key={index}>
                           {item.quantity}x {item.size}ml{" "}
                           <Link href={`/product/${item.product.id}`}>

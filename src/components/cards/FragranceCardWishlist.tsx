@@ -6,9 +6,10 @@ import FilledButton from "../ui/FilledButton";
 import { useWishlist } from "@/src/context/WishlistContext";
 import { useShoppingBag } from "@/src/context/ShoppingBagContext";
 import Spinner from "../ui/Spinner";
+import { Wishlist } from "@/src/app/types/wishlist";
 
 type FragranceCardWishlistProps = {
-  wishlist: any;
+  wishlist: Wishlist;
 };
 
 export default function FragranceCardWishlist({

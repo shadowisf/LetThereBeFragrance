@@ -1,11 +1,18 @@
 "use server";
 
+import { User } from "@supabase/supabase-js";
 import { createClient } from "../supabase/server";
+import { ShoppingBagOrder } from "@/src/app/types/shoppingBag";
 
-export async function readUserOrders(user: any) {
+export async function readUserOrders(user: User | undefined) {
   const supabase = await createClient();
 
   try {
+    if (!user) {
+      console.error("User is not logged in.");
+      throw new Error("Please sign in to view your orders.");
+    }
+
     const { data, error } = await supabase
       .from("order")
       .select(
@@ -39,7 +46,10 @@ export async function readUserOrders(user: any) {
   }
 }
 
-export async function createOrder(user: any, shoppingBag: any[]) {
+export async function createOrder(
+  user: User | undefined,
+  shoppingBag: ShoppingBagOrder[]
+) {
   const supabase = await createClient();
 
   let totalPrice = 0;
@@ -50,6 +60,11 @@ export async function createOrder(user: any, shoppingBag: any[]) {
   });
 
   try {
+    if (!user) {
+      console.error("User is not logged in.");
+      throw new Error("Please sign in to create an order.");
+    }
+
     const { data: orderData, error: orderError } = await supabase
       .from("order")
       .insert({

@@ -1,11 +1,19 @@
 "use server";
 
+import { ShoppingBag } from "@/src/app/types/shoppingBag";
 import { createClient } from "../supabase/server";
+import { User } from "@supabase/supabase-js";
+import { Fragrance } from "@/src/app/types/fragrance";
 
-export async function readUserShoppingBag(user: any) {
+export async function readUserShoppingBag(user: User | undefined) {
   const supabase = await createClient();
 
   try {
+    if (!user) {
+      console.error("User is not logged in.");
+      throw new Error("Please sign in to view your shopping bag.");
+    }
+
     const { data, error } = await supabase
       .from("bag")
       .select(`*, product:product_id(*)`)
@@ -30,8 +38,8 @@ export async function readUserShoppingBag(user: any) {
 }
 
 export async function addToShoppingBag(
-  user: any,
-  product: any,
+  user: User | undefined,
+  product: Fragrance,
   quantity: number,
   size: number
 ) {
@@ -77,7 +85,7 @@ export async function addToShoppingBag(
   }
 }
 
-export async function removeFromShoppingBag(bag: any) {
+export async function removeFromShoppingBag(bag: ShoppingBag) {
   const supabase = await createClient();
 
   try {

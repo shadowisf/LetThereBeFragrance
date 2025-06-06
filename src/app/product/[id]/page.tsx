@@ -26,7 +26,7 @@ export default async function ProductPage({
       ) : (
         <>
           <section className=" px-6 md:px-16 lg:px-48 space-y-8">
-            <FragranceCardClient product={product} />
+            <FragranceCardClient fragrance={product} />
           </section>
 
           <section className="px-6 md:px-16 lg:px-48 space-y-8">

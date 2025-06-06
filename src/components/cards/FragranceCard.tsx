@@ -5,9 +5,10 @@ import { useWishlist } from "@/src/context/WishlistContext";
 import { Heart } from "lucide-react";
 import Link from "next/link";
 import Spinner from "../ui/Spinner";
+import { Fragrance } from "@/src/app/types/fragrance";
 
 type FragranceCardHomeProps = {
-  product: any;
+  product: Fragrance;
 };
 
 export default function FragranceCardHome({ product }: FragranceCardHomeProps) {
@@ -18,9 +19,7 @@ export default function FragranceCardHome({ product }: FragranceCardHomeProps) {
 
   const imgRef = useRef<HTMLImageElement>(null);
   const imageUrl = product.image || `/perfume_default.png`;
-  const isInWishlist = wishlist.some(
-    (item: any) => item.product_id === product.id
-  );
+  const isInWishlist = wishlist.some((item) => item.product_id === product.id);
 
   useEffect(() => {
     const img = new Image();
@@ -83,9 +82,15 @@ export default function FragranceCardHome({ product }: FragranceCardHomeProps) {
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
-              isInWishlist
-                ? startTransition(async () => remove(product))
-                : startTransition(async () => add(product));
+              if (isInWishlist) {
+                startTransition(async () => {
+                  remove(product);
+                });
+              } else {
+                startTransition(async () => {
+                  add(product);
+                });
+              }
             }}
           />
         </div>

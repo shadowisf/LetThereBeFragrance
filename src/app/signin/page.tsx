@@ -15,7 +15,7 @@ export default function SignInPage() {
         <SignInFormClient />
 
         <p className="text-sm text-center text-gray-500">
-          Don't have an account?{" "}
+          Don&rsquo;t have an account?{" "}
           <Link href={"/signup"}>
             <u>Sign Up</u>
           </Link>

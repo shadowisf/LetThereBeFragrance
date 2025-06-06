@@ -21,7 +21,7 @@ export default function EmailConfirmationPage() {
 
       return () => clearTimeout(timeout);
     }
-  }, []);
+  }, [errorDescription]);
 
   return (
     <main className="py-48 px-6 md:px-16 lg:px-48 space-y-8 min-h-screen">

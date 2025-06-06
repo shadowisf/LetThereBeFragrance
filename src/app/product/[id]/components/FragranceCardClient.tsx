@@ -6,13 +6,14 @@ import { Heart, Minus, Plus } from "lucide-react";
 import { useWishlist } from "@/src/context/WishlistContext";
 import { useShoppingBag } from "@/src/context/ShoppingBagContext";
 import Spinner from "@/src/components/ui/Spinner";
+import { Fragrance } from "@/src/app/types/fragrance";
 
 type FragranceCardClientProps = {
-  product: any;
+  fragrance: Fragrance;
 };
 
 export default function FragranceCardClient({
-  product,
+  fragrance,
 }: FragranceCardClientProps) {
   const {
     wishlist,
@@ -27,10 +28,10 @@ export default function FragranceCardClient({
   const [selectedSize, setSelectedSize] = useState(0);
 
   const imgRef = useRef<HTMLImageElement>(null);
-  const imageUrl = product.image || `/perfume_default.png`;
+  const imageUrl = fragrance.image || `/perfume_default.png`;
   const sizes = [50, 80, 100];
   const isInWishlist = wishlist.some(
-    (item: any) => item.product_id === product.id
+    (item) => item.product_id === fragrance.id
   );
 
   useEffect(() => {
@@ -84,6 +85,7 @@ export default function FragranceCardClient({
             className="w-full aspect-square bg-cover bg-center border p-4 flex justify-end"
             style={{ backgroundImage: `url(${imageUrl})` }}
           >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               ref={imgRef}
               src={imageUrl}
@@ -100,13 +102,15 @@ export default function FragranceCardClient({
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                isInWishlist
-                  ? startTransition(async () => {
-                      removeFromWishlist(product);
-                    })
-                  : startTransition(async () => {
-                      addToWishlist(product);
-                    });
+                if (isInWishlist) {
+                  startTransition(async () => {
+                    removeFromWishlist(fragrance);
+                  });
+                } else {
+                  startTransition(async () => {
+                    addToWishlist(fragrance);
+                  });
+                }
               }}
             />
           </div>
@@ -114,18 +118,18 @@ export default function FragranceCardClient({
 
         <div className="space-y-12">
           <div className="space-y-4">
-            <h1 className="text-4xl font-bold">{product.name}</h1>
+            <h1 className="text-4xl font-bold">{fragrance.name}</h1>
 
             <div className="flex flex-wrap text-lg gap-4">
               <h1 className="border rounded-3xl flex items-center justify-center h-10 px-8 whitespace-nowrap">
-                {product.gender}
+                {fragrance.gender}
               </h1>
               <h1 className="border rounded-3xl flex items-center justify-center h-10 px-4 whitespace-nowrap">
-                {product.concentration}
+                {fragrance.concentration}
               </h1>
             </div>
 
-            <p>{product.description}</p>
+            <p>{fragrance.description}</p>
           </div>
 
           <div className="space-y-4">
@@ -175,14 +179,16 @@ export default function FragranceCardClient({
                 size="xl"
                 onClick={() =>
                   startTransition(async () => {
-                    addToBag(product, quantity, selectedSize);
+                    addToBag(fragrance, quantity, selectedSize);
                   })
                 }
               >
                 Add To Bag
               </FilledButton>
 
-              <div className="text-xl font-semibold">AED {product.price} </div>
+              <div className="text-xl font-semibold">
+                AED {fragrance.price}{" "}
+              </div>
             </div>
           </div>
         </div>

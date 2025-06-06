@@ -1,3 +1,5 @@
+import { Fragrance } from "@/src/app/types/fragrance";
+import { Order, OrderCheckout, OrderItem } from "@/src/app/types/order";
 import { NextApiRequest, NextApiResponse } from "next";
 import Stripe from "stripe";
 
@@ -17,7 +19,7 @@ export default async function handler(
       const session = await stripe.checkout.sessions.create({
         payment_method_types: ["card"],
         mode: "payment",
-        line_items: items.map((item: any) => ({
+        line_items: items.map((item: OrderCheckout) => ({
           price_data: {
             currency: "aed",
             product_data: {

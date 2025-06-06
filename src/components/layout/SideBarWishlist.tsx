@@ -54,8 +54,8 @@ export default function SideBarWishlist({
 
               <div className="space-y-4 grid place-items-center">
                 <p className="text-center">
-                  Tap the hearts of the fragrances you love, and we'll save them
-                  for you!
+                  Tap the hearts of the fragrances you love, and we&rsquo;ll
+                  save them for you!
                 </p>
 
                 <FilledButton

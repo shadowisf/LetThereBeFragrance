@@ -1,7 +1,10 @@
 "use server";
 
 import { createClient } from "../supabase/server";
-import { createClient as createServiceClient } from "@supabase/supabase-js";
+import {
+  createClient as createServiceClient,
+  User,
+} from "@supabase/supabase-js";
 
 export async function signUp(formData: FormData) {
   const supabaseService = createServiceClient(
@@ -119,7 +122,10 @@ export async function updateAccount(formData: FormData) {
   }
 }
 
-export async function updateAddress(user: any, formData: FormData) {
+export async function updateAddress(
+  user: User | undefined,
+  formData: FormData
+) {
   const supabase = await createClient();
 
   const country = formData.get("country")?.toString().trim();
@@ -127,6 +133,11 @@ export async function updateAddress(user: any, formData: FormData) {
   const address = formData.get("address")?.toString().trim();
 
   try {
+    if (!user) {
+      console.error("User is not logged in.");
+      throw new Error("Please sign in to update your address.");
+    }
+
     if (!country || !region || !address) {
       console.error("Missing required fields.");
       throw new Error("Missing required fields.");

@@ -15,11 +15,13 @@ import {
   removeFromWishlist,
 } from "../utils/general/wishlist";
 import { toast } from "sonner";
+import { Fragrance } from "../app/types/fragrance";
+import { Wishlist } from "../app/types/wishlist";
 
 type WishlistContextType = {
-  wishlist: any[];
-  add: (id: number) => Promise<void>;
-  remove: (id: number) => Promise<void>;
+  wishlist: Wishlist[];
+  add: (fragrance: Fragrance) => Promise<void>;
+  remove: (fragrance: Fragrance) => Promise<void>;
 };
 
 const WishlistContext = createContext<WishlistContextType>({
@@ -35,7 +37,7 @@ export default function WishlistProvider({
 }) {
   const { session } = useAuth();
 
-  const [wishlist, setWishlist] = useState<any[]>([]);
+  const [wishlist, setWishlist] = useState<Wishlist[]>([]);
 
   useEffect(() => {
     async function loadWishlist() {
@@ -56,8 +58,8 @@ export default function WishlistProvider({
     loadWishlist();
   }, [session?.user]);
 
-  async function add(product: any) {
-    const { data, error } = await addToWishlist(session?.user, product);
+  async function add(fragrance: Fragrance) {
+    const { data, error } = await addToWishlist(session?.user, fragrance);
     if (error) {
       toast.error(error);
       return;
@@ -65,14 +67,16 @@ export default function WishlistProvider({
 
     toast.success("Fragrance added to your wishlist.");
     setWishlist((prev) => {
-      const alreadyExists = prev.some((item) => item.product.id === product.id);
+      const alreadyExists = prev.some(
+        (item) => item.product.id === fragrance.id
+      );
       if (alreadyExists) return prev;
       return [...prev, data];
     });
   }
 
-  async function remove(product: any) {
-    const { error } = await removeFromWishlist(session?.user, product);
+  async function remove(fragrance: Fragrance) {
+    const { error } = await removeFromWishlist(session?.user, fragrance);
     if (error) {
       toast.error(error);
       return;
@@ -81,7 +85,7 @@ export default function WishlistProvider({
     toast.success("Fragrance removed from your wishlist.");
 
     setWishlist((prev) =>
-      prev.filter((item) => item.product.id !== product.id)
+      prev.filter((item) => item.product.id !== fragrance.id)
     );
   }
 

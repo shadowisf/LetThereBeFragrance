@@ -50,7 +50,7 @@ export default function OrderConfirmationPage() {
         </h1>
 
         <p className="text-lg text-gray-600 max-w-xl">
-          Thank you for your order. We've received your payment and are now
+          Thank you for your order. We&apos;ve received your payment and are now
           processing your purchase.
         </p>
 

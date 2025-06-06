@@ -62,7 +62,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     return () => {
       subscription.unsubscribe();
     };
-  }, []);
+  }, [supabase.auth]);
 
   async function signOut() {
     await supabase.auth.signOut();

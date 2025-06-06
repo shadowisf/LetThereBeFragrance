@@ -6,7 +6,6 @@ import {
   useState,
   ReactNode,
   useEffect,
-  useTransition,
 } from "react";
 import { useAuth } from "./AuthContext";
 import {
@@ -15,11 +14,13 @@ import {
   removeFromShoppingBag,
 } from "../utils/general/shoppingBag";
 import { toast } from "sonner";
+import { ShoppingBag } from "../app/types/shoppingBag";
+import { Fragrance } from "../app/types/fragrance";
 
 type ShoppingBagContextType = {
-  shoppingBag: any[];
-  add: (product: any, quantity: number, size: number) => Promise<void>;
-  remove: (bag: any, silent?: boolean) => Promise<void>;
+  shoppingBag: ShoppingBag[];
+  add: (fragrance: Fragrance, quantity: number, size: number) => Promise<void>;
+  remove: (shoppingBag: ShoppingBag, silent?: boolean) => Promise<void>;
 };
 
 const ShoppingBagContext = createContext<ShoppingBagContextType>({
@@ -31,7 +32,7 @@ const ShoppingBagContext = createContext<ShoppingBagContextType>({
 export function ShoppingBagProvider({ children }: { children: ReactNode }) {
   const { session } = useAuth();
 
-  const [shoppingBag, setShoppingBag] = useState<any[]>([]);
+  const [shoppingBag, setShoppingBag] = useState<ShoppingBag[]>([]);
 
   useEffect(() => {
     async function loadBag() {
@@ -52,10 +53,10 @@ export function ShoppingBagProvider({ children }: { children: ReactNode }) {
     loadBag();
   }, [session?.user]);
 
-  async function add(product: any, quantity: number, size: number) {
+  async function add(fragrance: Fragrance, quantity: number, size: number) {
     const { data, error } = await addToShoppingBag(
       session?.user,
-      product,
+      fragrance,
       quantity,
       size
     );
@@ -68,8 +69,8 @@ export function ShoppingBagProvider({ children }: { children: ReactNode }) {
     setShoppingBag((prev) => [...prev, data]);
   }
 
-  async function remove(bag: any, silent?: boolean) {
-    const { error } = await removeFromShoppingBag(bag);
+  async function remove(shoppingBag: ShoppingBag, silent?: boolean) {
+    const { error } = await removeFromShoppingBag(shoppingBag);
     if (error) {
       toast.error(error);
       return;
@@ -80,7 +81,7 @@ export function ShoppingBagProvider({ children }: { children: ReactNode }) {
     }
 
     toast.success("Fragrance removed from your shopping bag.");
-    setShoppingBag((prev) => prev.filter((item) => item.id !== bag.id));
+    setShoppingBag((prev) => prev.filter((item) => item.id !== shoppingBag.id));
   }
 
   return (

@@ -4,9 +4,10 @@ import { useShoppingBag } from "@/src/context/ShoppingBagContext";
 import { Trash } from "lucide-react";
 import Spinner from "../ui/Spinner";
 import { useTransition } from "react";
+import { ShoppingBag } from "@/src/app/types/shoppingBag";
 
 type FragranceCardShoppingBagProps = {
-  shoppingBag: any;
+  shoppingBag: ShoppingBag;
 };
 
 export default function FragranceShoppingCardBag({

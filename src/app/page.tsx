@@ -21,9 +21,9 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* hero */}
-      <main className="w-full md:h-screen text-center grid grid-cols-1 md:grid-cols-2 mt-16  md:mt-0 overflow-hidden">
-        {/* left */}
+      
+     {/*  <main className="w-full md:h-screen text-center grid grid-cols-1 md:grid-cols-2 mt-16  md:mt-0 overflow-hidden">
+        
         <div className="w-full h-screen md:h-full px-6 md:pt-24 md:px-14 flex flex-col gap-10 items-center justify-center">
           <h1 className="text-3xl">
             In the beginning, when the world was void and formless, a whisper of
@@ -40,8 +40,8 @@ export default async function HomePage() {
           />
         </div>
 
-        {/* right */}
-        <div
+        
+         <div
           className="w-full h-screen md:h-screen px-6 md:pb-24 md:px-14 flex flex-col gap-10 items-center justify-center md:justify-end bg-cover bg-center"
           style={{ backgroundImage: "url('/clouds.png')" }}
         >
@@ -50,11 +50,22 @@ export default async function HomePage() {
               A sweet aroma, a reflection of His love.
             </h1>
             <p className="text-xl">A sweet aroma, a reflection of His love.</p>
+          </div> 
+           <Button size="xl" href="/catalogue">
+            See Fragrances
+          </Button> 
+          
+          <ArrowButton href="/catalogue" type="right">See Fragrances</ArrowButton>
+          
+       
+       
           </div>
-          <Button size="xl" href="/catalogue">
-            Shop Now
-          </Button>
-        </div>
+      </main> */}
+
+      <main>
+        <img src="homepage.png" className="object-cover w-full h-screen" />
+        <div className="absolute bottom-0 left-0 m-25">
+        </div> 
       </main>
 
       {/* marquee */}

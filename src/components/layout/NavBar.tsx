@@ -27,17 +27,17 @@ export default function NavBar() {
   return (
     <nav className="px-12 py-10 z-10 w-full flex justify-between items-center absolute top-0 left-0">
       {/* left */}
-      <button
+        {/* <button
         onClick={() => {
           closePanels();
           setNavSideBarOpen(true);
         }}
       >
         <Menu size={28} />
-      </button>
+      </button> */}
 
       {/* logo */}
-      <Link href={"/"} className="absolute left-1/2 transform -translate-x-1/2">
+      <Link href={"/"} className="flex gap-5">
         <Image
           src="/logo.png"
           alt="Let There Be Fragrance logo"
@@ -46,12 +46,24 @@ export default function NavBar() {
           className="w-12 h-auto "
           priority
         />
+
+        <button
+            onClick={() => {
+              closePanels();
+              setWishlistOpen(true);
+            }}
+            className="text-black flex items-center font-bold"
+          >
+            <h1>LET THERE BE FRAGRANCE</h1>
+          </button>
       </Link>
+
+       
 
       {/* right */}
       <div className="flex items-center space-x-6 text-black">
         {/* search */}
-        <div className="relative group flex items-center">
+   {/*      <div className="relative group flex items-center">
           <form
             action="/search"
             method="get"
@@ -69,9 +81,54 @@ export default function NavBar() {
             />
           </form>
           <span className="absolute bottom-[-2px] left-0 w-full h-[2px] bg-black scale-x-0 group-hover:scale-x-100 origin-right transition-transform duration-300" />
-        </div>
+        </div> */}
 
-        {/* wishlist */}
+          <button
+            onClick={() => {
+              closePanels();
+              setWishlistOpen(true);
+            }}
+            className="text-black flex items-center font-bold"
+          >
+            HOME PAGE
+          </button>
+
+
+
+           <button
+            onClick={() => {
+              closePanels();
+              setWishlistOpen(true);
+            }}
+            className="text-black flex items-center font-bold"
+          >
+            ABOUT US
+          </button>
+        
+
+        <button
+            onClick={() => {
+              closePanels();
+              setWishlistOpen(true);
+            }}
+            className="text-black flex items-center font-bold"
+          >
+            PRODUCTS
+          </button>
+
+        <button
+            onClick={() => {
+              closePanels();
+              setWishlistOpen(true);
+            }}
+            className="text-black flex items-center font-bold mr-10"
+          >
+            CAREER
+          </button>
+
+
+
+
         {session && (
           <button
             onClick={() => {
@@ -83,9 +140,9 @@ export default function NavBar() {
             <Heart size={24} />
           </button>
         )}
-
+         
         {/* shopping bag */}
-        {session && (
+       {/*  {session && (
           <button
             onClick={() => {
               closePanels();
@@ -95,7 +152,7 @@ export default function NavBar() {
           >
             <ShoppingBag size={24} />
           </button>
-        )}
+        )} */}
 
         <Link href={session ? "/account" : "/signin"}>
           <User size={24} />

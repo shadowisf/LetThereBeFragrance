@@ -41,7 +41,7 @@ export function ShoppingBagProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      const { data, error } = await readUserShoppingBag(session.user);
+      const { data, error } = await readUserShoppingBag();
       if (error) {
         setShoppingBag([]);
         return;
@@ -54,12 +54,7 @@ export function ShoppingBagProvider({ children }: { children: ReactNode }) {
   }, [session?.user]);
 
   async function add(fragrance: Fragrance, quantity: number, size: number) {
-    const { data, error } = await addToShoppingBag(
-      session?.user,
-      fragrance,
-      quantity,
-      size
-    );
+    const { data, error } = await addToShoppingBag(fragrance, quantity, size);
     if (error) {
       toast.error(error);
       return;

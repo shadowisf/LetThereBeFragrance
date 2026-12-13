@@ -1,10 +1,7 @@
 "use server";
 
 import { createClient } from "../supabase/server";
-import {
-  createClient as createServiceClient,
-  User,
-} from "@supabase/supabase-js";
+import { createClient as createServiceClient } from "@supabase/supabase-js";
 
 export async function signUp(formData: FormData) {
   const supabaseService = createServiceClient(
@@ -122,11 +119,13 @@ export async function updateAccount(formData: FormData) {
   }
 }
 
-export async function updateAddress(
-  user: User | undefined,
-  formData: FormData
-) {
+// The signed-in user comes from the session cookie on the server, never from
+// the browser, so nobody can change someone else's address.
+export async function updateAddress(formData: FormData) {
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   const country = formData.get("country")?.toString().trim();
   const region = formData.get("region")?.toString().trim();

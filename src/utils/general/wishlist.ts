@@ -1,11 +1,15 @@
 "use server";
 
-import { User } from "@supabase/supabase-js";
 import { createClient } from "../supabase/server";
 import { Fragrance } from "@/src/types/fragrance";
 
-export async function readUserWishlist(user: User | undefined) {
+// The signed-in user always comes from the session cookie on the server,
+// never from the browser, so nobody can act as someone else.
+export async function readUserWishlist() {
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   try {
     if (!user) {
@@ -37,11 +41,11 @@ export async function readUserWishlist(user: User | undefined) {
   }
 }
 
-export async function addToWishlist(
-  user: User | undefined,
-  product: Fragrance
-) {
+export async function addToWishlist(product: Fragrance) {
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   try {
     if (!user) {
@@ -78,11 +82,11 @@ export async function addToWishlist(
   }
 }
 
-export async function removeFromWishlist(
-  user: User | undefined,
-  product: Fragrance
-) {
+export async function removeFromWishlist(product: Fragrance) {
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   try {
     if (!user) {

@@ -45,7 +45,7 @@ export default function WishlistProvider({
         return;
       }
 
-      const { data, error } = await readUserWishlist(session.user);
+      const { data, error } = await readUserWishlist();
       if (error) {
         setWishlist([]);
         return;
@@ -58,7 +58,7 @@ export default function WishlistProvider({
   }, [session?.user]);
 
   async function add(fragrance: Fragrance) {
-    const { data, error } = await addToWishlist(session?.user, fragrance);
+    const { data, error } = await addToWishlist(fragrance);
     if (error) {
       toast.error(error);
       return;
@@ -75,7 +75,7 @@ export default function WishlistProvider({
   }
 
   async function remove(fragrance: Fragrance) {
-    const { error } = await removeFromWishlist(session?.user, fragrance);
+    const { error } = await removeFromWishlist(fragrance);
     if (error) {
       toast.error(error);
       return;

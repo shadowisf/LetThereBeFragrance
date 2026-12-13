@@ -38,10 +38,8 @@ export default function SideBarShoppingBag({
         },
         body: JSON.stringify({
           items: shoppingBag.map((item) => ({
-            name: item.product.name,
-            price: item.product.price,
+            id: item.product.id,
             quantity: item.quantity,
-            image: item.product.image || `/perfume_default.png`,
           })),
         }),
       });

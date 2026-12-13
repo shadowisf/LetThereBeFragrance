@@ -18,7 +18,7 @@ export default function AccountIntroClient() {
     async function loadOrders() {
       if (!session?.user) return;
 
-      const { data, error } = await readUserOrders(session.user);
+      const { data, error } = await readUserOrders();
       if (error) {
         return;
       }

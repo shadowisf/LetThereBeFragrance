@@ -2,11 +2,15 @@
 
 import { ShoppingBag } from "@/src/types/shoppingBag";
 import { createClient } from "../supabase/server";
-import { User } from "@supabase/supabase-js";
 import { Fragrance } from "@/src/types/fragrance";
 
-export async function readUserShoppingBag(user: User | undefined) {
+// The signed-in user always comes from the session cookie on the server,
+// never from the browser, so nobody can act as someone else.
+export async function readUserShoppingBag() {
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   try {
     if (!user) {
@@ -38,12 +42,14 @@ export async function readUserShoppingBag(user: User | undefined) {
 }
 
 export async function addToShoppingBag(
-  user: User | undefined,
   product: Fragrance,
   quantity: number,
   size: number
 ) {
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   try {
     if (!user) {
@@ -54,6 +60,11 @@ export async function addToShoppingBag(
     if (size === 0) {
       console.error("No size is selected.");
       throw new Error("Please select a size.");
+    }
+
+    if (!Number.isInteger(quantity) || quantity < 1) {
+      console.error("Invalid quantity.");
+      throw new Error("Please choose a valid quantity.");
     }
 
     const { data, error } = await supabase
@@ -87,14 +98,21 @@ export async function addToShoppingBag(
 
 export async function removeFromShoppingBag(bag: ShoppingBag) {
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   try {
-    if (!bag) {
+    if (!bag || !user) {
       console.error("User is not logged in.");
       throw new Error("Please sign in to remove fragrances from your bag.");
     }
 
-    const { error } = await supabase.from("bag").delete().eq("id", bag.id);
+    const { error } = await supabase
+      .from("bag")
+      .delete()
+      .eq("id", bag.id)
+      .eq("user_id", user.id);
     if (error) {
       console.error(error.message);
       throw new Error(

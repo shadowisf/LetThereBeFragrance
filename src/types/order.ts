@@ -21,8 +21,6 @@ export type Order = {
 };
 
 export type OrderCheckout = {
-  name: string;
-  image: string;
-  price: number;
+  id: string;
   quantity: number;
 };

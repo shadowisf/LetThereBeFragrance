@@ -22,7 +22,7 @@ export default function OrderConfirmationPage() {
 
     async function handleCreateOrder() {
       startTransition(async () => {
-        const { error } = await createOrder(session?.user, shoppingBag);
+        const { error } = await createOrder();
         if (error) {
           toast.error(error);
           return;

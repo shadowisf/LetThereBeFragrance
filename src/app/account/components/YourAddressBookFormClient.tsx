@@ -9,7 +9,7 @@ import { CountryDropdown, RegionDropdown } from "react-country-region-selector";
 import { toast } from "sonner";
 
 export default function YourAddressBookFormClient() {
-  const { session, addressData } = useAuth();
+  const { addressData } = useAuth();
 
   const [isPending, startTransition] = useTransition();
   const [country, setCountry] = useState("");
@@ -26,7 +26,7 @@ export default function YourAddressBookFormClient() {
 
   async function handleUpdateAddress(formData: FormData) {
     startTransition(async () => {
-      const { error } = await updateAddress(session?.user, formData);
+      const { error } = await updateAddress(formData);
       if (error) {
         toast.error(error);
         return;

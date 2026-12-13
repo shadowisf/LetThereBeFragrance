@@ -1,11 +1,14 @@
 "use server";
 
-import { User } from "@supabase/supabase-js";
 import { createClient } from "../supabase/server";
-import { ShoppingBag } from "@/src/types/shoppingBag";
 
-export async function readUserOrders(user: User | undefined) {
+// The signed-in user always comes from the session cookie on the server,
+// never from the browser, so nobody can act as someone else.
+export async function readUserOrders() {
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   try {
     if (!user) {
@@ -46,24 +49,38 @@ export async function readUserOrders(user: User | undefined) {
   }
 }
 
-export async function createOrder(
-  user: User | undefined,
-  shoppingBag: ShoppingBag[]
-) {
+// The order is built from the user's bag as stored in the database, priced
+// with the product prices in the database, so the browser can't change what
+// is ordered or what it costs.
+export async function createOrder() {
   const supabase = await createClient();
-
-  let totalPrice = 0;
-
-  shoppingBag.forEach((item) => {
-    item.total_price = item.product.price * item.quantity;
-    totalPrice += item.total_price;
-  });
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   try {
     if (!user) {
       console.error("User is not logged in.");
       throw new Error("Please sign in to create an order.");
     }
+
+    const { data: shoppingBag, error: bagError } = await supabase
+      .from("bag")
+      .select(`*, product:product_id(*)`)
+      .eq("user_id", user.id);
+    if (bagError) {
+      console.error(bagError.message);
+      throw new Error("There was a problem creating your order.");
+    }
+    if (!shoppingBag || !shoppingBag.length) {
+      throw new Error("Your shopping bag is empty.");
+    }
+
+    let totalPrice = 0;
+
+    shoppingBag.forEach((item) => {
+      totalPrice += item.product.price * item.quantity;
+    });
 
     const { data: orderData, error: orderError } = await supabase
       .from("order")

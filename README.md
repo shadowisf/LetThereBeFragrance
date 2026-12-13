@@ -6,8 +6,6 @@ An online shop for Let There Be Fragrance, a niche fragrance house. Shoppers bro
 
 <img width="1680" alt="Let There Be Fragrance home page" src="https://github.com/user-attachments/assets/8d941d71-de54-43cc-8518-f40b9e2226a0" />
 
----
-
 ## How it works
 
 ### For shoppers
@@ -36,8 +34,6 @@ Without an account, shoppers can browse but not use the bag or wishlist.
 | `/forgetpassword`    | Placeholder. The reset form is written but commented out          |
 
 The side menu also links to `/contact` and `/faq`, which don't exist yet.
-
----
 
 ## Tech stack
 
@@ -103,8 +99,6 @@ Name, phone and display name are stored in the Supabase user's metadata.
 - **Secret keys stay on the server.** `STRIPE_SECRET_KEY` and `SUPABASE_SERVICE_ROLE_KEY` have no `NEXT_PUBLIC_` prefix, so they never reach the browser. The service-role key is used only while signing up.
 - **Row-level security** in Supabase should limit `bag`, `wishlist`, `order`, `order_item` and `address` to their owner. Those policies live in the Supabase project, not in this repo.
 
----
-
 ## Running it locally
 
 Requires **Node 18.18+** (Next.js 15's minimum) and a Supabase project with the tables above, plus a Stripe account (test mode is fine).
@@ -139,8 +133,6 @@ npm run build
 ```
 
 There are no automated tests.
-
----
 
 ## Deploying
 
